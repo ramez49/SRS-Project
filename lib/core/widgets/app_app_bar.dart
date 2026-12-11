@@ -19,12 +19,13 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   const AppAppBar.transparent({
-    super.key,
+    Key? key,
     String? title,
     bool showBack = true,
     VoidCallback? onBack,
     List<Widget>? actions,
   }) : this(
+          key: key,
           title: title,
           showBack: showBack,
           onBack: onBack,
