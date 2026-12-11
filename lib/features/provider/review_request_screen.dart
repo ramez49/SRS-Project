@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -20,11 +21,11 @@ class ReviewRequestScreen extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Review Request',
+                        AppL10n.tr('Review Request'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -41,17 +42,17 @@ class ReviewRequestScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.warning),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 4,
                             backgroundColor: AppColors.warning,
                           ),
-                          SizedBox(width: 6),
+                          const SizedBox(width: 6),
                           Text(
-                            'Pending',
-                            style: TextStyle(
+                            AppL10n.tr('Pending'),
+                            style: const TextStyle(
                               color: AppColors.warning,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -74,9 +75,9 @@ class ReviewRequestScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.emeraldBorder),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 22,
                             backgroundColor: Color(0xFF073123),
                             child: Text(
@@ -87,22 +88,25 @@ class ReviewRequestScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(width: 14),
+                          const SizedBox(width: 14),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                'Youssef Mahmoud',
-                                style: TextStyle(
+                                AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
-                              SizedBox(height: 4),
+                              const SizedBox(height: 4),
                               Text(
-                                '★ 4.8 (Client Rating)',
-                                style: TextStyle(
+                                AppL10n.pick(
+                                  '★ 4.8 (Client Rating)',
+                                  '★ 4.8 (تقييم العميل)',
+                                ),
+                                style: const TextStyle(
                                   color: Colors.white70,
                                   fontSize: 13,
                                 ),
@@ -127,15 +131,15 @@ class ReviewRequestScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  'Offered Price',
+                                  AppL10n.pick('Offered Price', 'السعر المقترح'),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: 12.5,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  '250 EGP',
+                                Text(
+                                  AppL10n.egpAmount(250),
                                   style: TextStyle(
                                     color: AppColors.primary,
                                     fontSize: 22,
@@ -160,15 +164,15 @@ class ReviewRequestScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  'Payment Method',
+                                  AppL10n.pick('Payment Method', 'طريقة الدفع'),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: 12.5,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  'Cash',
+                                Text(
+                                  AppL10n.pick('Cash', 'نقداً'),
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 20,
@@ -182,9 +186,9 @@ class ReviewRequestScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Problem Description',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.tr('Problem Description'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -197,9 +201,12 @@ class ReviewRequestScreen extends StatelessWidget {
                         color: AppColors.emeraldCard,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Text(
-                        '"The main power outlet in the kitchen is sparking when I plug in the microwave. I need it fixed urgently."',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.pick(
+                          '"The main power outlet in the kitchen is sparking when I plug in the microwave. I need it fixed urgently."',
+                          '"مقبس الكهرباء الرئيسي في المطبخ يخرج شراراً عند توصيل الميكروويف. أحتاج إلى إصلاحه بشكل عاجل."',
+                        ),
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
                           height: 1.45,
@@ -207,9 +214,9 @@ class ReviewRequestScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Attached Photos (1)',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('Attached Photos (1)', 'الصور المرفقة (1)'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -217,7 +224,7 @@ class ReviewRequestScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Container(
                         width: 78,
                         height: 68,
@@ -242,18 +249,21 @@ class ReviewRequestScreen extends StatelessWidget {
                         color: const Color(0xFF173537),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: <Widget>[
-                          Icon(
+                          const Icon(
                             Icons.warning_amber_rounded,
                             color: AppColors.warning,
                             size: 18,
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'Client contact details will unlock after accepting.',
-                              style: TextStyle(
+                              AppL10n.pick(
+                                'Client contact details will unlock after accepting.',
+                                'ستظهر بيانات التواصل مع العميل بعد قبول الطلب.',
+                              ),
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 12.5,
                               ),
@@ -263,9 +273,9 @@ class ReviewRequestScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Location Preview',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('Location Preview', 'معاينة الموقع'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -278,9 +288,9 @@ class ReviewRequestScreen extends StatelessWidget {
                         color: AppColors.emeraldCard,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 18,
                             backgroundColor: Color(0xFF06251B),
                             child: Icon(
@@ -289,20 +299,23 @@ class ReviewRequestScreen extends StatelessWidget {
                               size: 18,
                             ),
                           ),
-                          SizedBox(width: 12),
+                          const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                'El-Mahmoudeya, Beheira',
-                                style: TextStyle(
+                                AppL10n.tr('El-Mahmoudeya, Beheira'),
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                '2.5 km away • Approx. 10 mins drive',
+                                AppL10n.pick(
+                                  '2.5 km away • Approx. 10 mins drive',
+                                  'يبعد 2.5 كم • حوالي 10 دقائق بالسيارة',
+                                ),
                                 style: TextStyle(
                                   color: Colors.white60,
                                   fontSize: 12.5,
@@ -334,8 +347,8 @@ class ReviewRequestScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text(
-                            'Decline',
+                          child: Text(
+                            AppL10n.tr('Decline'),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -359,8 +372,8 @@ class ReviewRequestScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text(
-                            'Accept Job',
+                          child: Text(
+                            AppL10n.pick('Accept Job', 'قبول الطلب'),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,

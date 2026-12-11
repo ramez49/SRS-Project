@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 
@@ -34,11 +35,13 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
     setState(() {
       _messages.add(_SupportMsg(fromUser: true, text: msg, time: '10:02 AM'));
       _messages.add(
-        const _SupportMsg(
+        _SupportMsg(
           fromUser: false,
-          text:
-              'Thanks for reaching out! A support specialist has received your note and will reply shortly.',
-          time: '10:02 AM',
+          text: AppL10n.pick(
+            'Thanks for reaching out! A support specialist has received your note and will reply shortly.',
+            'شكراً لتواصلك معنا! استلم أحد ممثلي الدعم رسالتك وسيرد عليك قريباً.',
+          ),
+          time: AppL10n.pick('10:02 AM', '10:02 صباحاً'),
         ),
       );
     });
@@ -72,9 +75,9 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Text(
-                            'San3a Support',
-                            style: TextStyle(
+                          Text(
+                            AppL10n.pick('San3a Support', 'دعم SAN3A'),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16.5,
                               fontWeight: FontWeight.w800,
@@ -88,7 +91,10 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                'Online - Typically replies in 2 mins',
+                                AppL10n.pick(
+                                  'Online - Typically replies in 2 mins',
+                                  'متصل الآن - يرد عادة خلال دقيقتين',
+                                ),
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.78),
                                   fontSize: 12,
@@ -116,9 +122,9 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                           color: const Color(0xFFE2E8F0),
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: const Text(
-                          'Today',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.tr('Today'),
+                          style: const TextStyle(
                             color: Color(0xFF475569),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -130,8 +136,8 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                     ..._messages.map((_SupportMsg m) {
                       return Align(
                         alignment: m.fromUser
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
+                            ? AlignmentDirectional.centerEnd
+                            : AlignmentDirectional.centerStart,
                         child: Column(
                           crossAxisAlignment: m.fromUser
                               ? CrossAxisAlignment.end
@@ -149,7 +155,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: Text(
-                                m.text,
+                                AppL10n.tr(m.text),
                                 style: TextStyle(
                                   color: m.fromUser
                                       ? Colors.white
@@ -178,12 +184,28 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                         runSpacing: 10,
                         children: <Widget>[
                           _QuickReply(
-                            label: 'Issue with booking',
-                            onTap: () => _send('Issue with booking'),
+                            label: AppL10n.pick(
+                              'Issue with booking',
+                              'مشكلة في الطلب',
+                            ),
+                            onTap: () => _send(
+                              AppL10n.pick(
+                                'Issue with booking',
+                                'مشكلة في الطلب',
+                              ),
+                            ),
                           ),
                           _QuickReply(
-                            label: 'Payment problem',
-                            onTap: () => _send('Payment problem'),
+                            label: AppL10n.pick(
+                              'Payment problem',
+                              'مشكلة في الدفع',
+                            ),
+                            onTap: () => _send(
+                              AppL10n.pick(
+                                'Payment problem',
+                                'مشكلة في الدفع',
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -214,9 +236,12 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                                 controller: _ctrl,
                                 onSubmitted: _send,
                                 style: const TextStyle(color: Color(0xFF0F2A23)),
-                                decoration: const InputDecoration(
-                                  hintText: 'Type your message...',
-                                  hintStyle: TextStyle(
+                                decoration: InputDecoration(
+                                  hintText: AppL10n.pick(
+                                    'Type your message...',
+                                    'اكتب رسالتك...',
+                                  ),
+                                  hintStyle: const TextStyle(
                                     color: Color(0xFF94A3B8),
                                     fontSize: 14.5,
                                   ),

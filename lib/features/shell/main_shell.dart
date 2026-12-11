@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/repositories/home_repository.dart';
 import '../../state/bookings_controller.dart';
@@ -65,25 +66,25 @@ class _MainShellState extends State<MainShell> {
                   children: <Widget>[
                     _NavItem(
                       icon: Icons.home_rounded,
-                      label: 'Home',
+                      label: AppL10n.tr('Home'),
                       selected: _index == 0,
                       onTap: () => setState(() => _index = 0),
                     ),
                     _NavItem(
                       icon: Icons.engineering_rounded,
-                      label: 'Orders',
+                      label: AppL10n.tr('Orders'),
                       selected: _index == 1,
                       onTap: () => setState(() => _index = 1),
                     ),
                     _NavItem(
                       icon: Icons.chat_bubble_rounded,
-                      label: 'Inbox',
+                      label: AppL10n.tr('Inbox'),
                       selected: _index == 2,
                       onTap: () => setState(() => _index = 2),
                     ),
                     _NavItem(
                       icon: Icons.person_outline_rounded,
-                      label: 'Account',
+                      label: AppL10n.tr('Account'),
                       selected: _index == 3,
                       onTap: () => setState(() => _index = 3),
                     ),

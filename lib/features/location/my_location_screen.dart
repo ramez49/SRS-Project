@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -42,11 +43,11 @@ class _MyLocationScreenState extends State<MyLocationScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'My Location',
+                        AppL10n.tr('My Location'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -90,9 +91,9 @@ class _MyLocationScreenState extends State<MyLocationScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const Text(
-                              'Current Location',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.tr('Current Location'),
+                              style: const TextStyle(
                                 color: Color(0xFF0F2A23),
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
@@ -100,7 +101,7 @@ class _MyLocationScreenState extends State<MyLocationScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              _location,
+                              AppL10n.tr(_location),
                               style: const TextStyle(
                                 color: Color(0xFF64748B),
                                 fontSize: 14,
@@ -111,8 +112,8 @@ class _MyLocationScreenState extends State<MyLocationScreen> {
                       ),
                       TextButton(
                         onPressed: _changeLocation,
-                        child: const Text(
-                          'Change',
+                        child: Text(
+                          AppL10n.tr('Change'),
                           style: TextStyle(
                             color: AppColors.primary,
                             fontSize: 14.5,
@@ -137,9 +138,9 @@ class _MyLocationScreenState extends State<MyLocationScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Confirm Location',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.tr('Confirm Location'),
+                      style: const TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
                       ),

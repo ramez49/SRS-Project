@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -40,11 +41,11 @@ class UsageGuideScreen extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Help & Support',
+                        AppL10n.tr('Help & Support'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -59,9 +60,9 @@ class UsageGuideScreen extends StatelessWidget {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                   children: <Widget>[
-                    const Text(
-                      'App Usage Guide',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('App Usage Guide', 'دليل استخدام التطبيق'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -69,7 +70,10 @@ class UsageGuideScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Follow these simple steps to get the best experience out of San3a.',
+                      AppL10n.pick(
+                        'Follow these simple steps to get the best experience out of San3a.',
+                        'اتبع هذه الخطوات البسيطة للحصول على أفضل تجربة مع SAN3A.',
+                      ),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14,
@@ -108,7 +112,7 @@ class UsageGuideScreen extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      s.key,
+                                      AppL10n.tr(s.key),
                                       style: const TextStyle(
                                         color: Color(0xFF0F2A23),
                                         fontSize: 16,
@@ -117,7 +121,7 @@ class UsageGuideScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      s.value,
+                                      AppL10n.tr(s.value),
                                       style: const TextStyle(
                                         color: Color(0xFF64748B),
                                         fontSize: 13.5,
@@ -145,9 +149,9 @@ class UsageGuideScreen extends StatelessWidget {
                           color: const Color(0xFFEAF2F0),
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: const Row(
+                        child: Row(
                           children: <Widget>[
-                            CircleAvatar(
+                            const CircleAvatar(
                               radius: 17,
                               backgroundColor: Color(0xFF94A3B8),
                               child: Icon(
@@ -156,22 +160,28 @@ class UsageGuideScreen extends StatelessWidget {
                                 size: 18,
                               ),
                             ),
-                            SizedBox(width: 12),
+                            const SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
-                                    'Still need help?',
-                                    style: TextStyle(
+                                    AppL10n.pick(
+                                      'Still need help?',
+                                      'هل ما زلت بحاجة للمساعدة؟',
+                                    ),
+                                    style: const TextStyle(
                                       color: Color(0xFF0F2A23),
                                       fontSize: 15,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                   Text(
-                                    'Contact our support team',
-                                    style: TextStyle(
+                                    AppL10n.pick(
+                                      'Contact our support team',
+                                      'تواصل مع فريق الدعم',
+                                    ),
+                                    style: const TextStyle(
                                       color: Color(0xFF64748B),
                                       fontSize: 13,
                                     ),
@@ -180,8 +190,10 @@ class UsageGuideScreen extends StatelessWidget {
                               ),
                             ),
                             Icon(
-                              Icons.chevron_right_rounded,
-                              color: Color(0xFF0F2A23),
+                              AppL10n.isAr
+                                  ? Icons.chevron_left_rounded
+                                  : Icons.chevron_right_rounded,
+                              color: const Color(0xFF0F2A23),
                             ),
                           ],
                         ),

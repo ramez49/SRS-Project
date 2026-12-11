@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -29,10 +30,10 @@ class WelcomeAuthScreen extends StatelessWidget {
                   showEmeraldRing: true,
                 ),
                 const SizedBox(height: 36),
-                const Text(
-                  "Let's Get Started!",
+                Text(
+                  AppL10n.tr("Let's Get Started!"),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
@@ -40,7 +41,10 @@ class WelcomeAuthScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Login to access your account or\ncreate a new one to join us.',
+                  AppL10n.pick(
+                    'Login to access your account or\ncreate a new one to join us.',
+                    'قم بتسجيل الدخول للوصول إلى حسابك أو\nأنشئ حسابًا جديدًا للانضمام إلينا.',
+                  ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
@@ -66,9 +70,9 @@ class WelcomeAuthScreen extends StatelessWidget {
                       ),
                       shape: const StadiumBorder(),
                     ),
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.pick('Login', 'تسجيل الدخول'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),
@@ -93,9 +97,9 @@ class WelcomeAuthScreen extends StatelessWidget {
                       ),
                       shape: const StadiumBorder(),
                     ),
-                    child: const Text(
-                      'Sign Up',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.tr('Sign Up'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),

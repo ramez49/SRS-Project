@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -38,11 +39,11 @@ class InvoiceSummaryScreen extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Invoice & Summary',
+                        AppL10n.pick('Invoice & Summary', 'الفاتورة والملخص'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -77,9 +78,12 @@ class InvoiceSummaryScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Job Completed Successfully!',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick(
+                    'Job Completed Successfully!',
+                    'تم إكمال العمل بنجاح!',
+                  ),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w800,
@@ -95,23 +99,41 @@ class InvoiceSummaryScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: <Widget>[
-                      _InvoiceRow(label: 'Client:', value: clientName, bold: true),
+                      _InvoiceRow(
+                        label: AppL10n.pick('Client:', 'العميل:'),
+                        value: AppL10n.tr(clientName),
+                        bold: true,
+                      ),
                       const SizedBox(height: 14),
                       _InvoiceRow(
-                          label: 'Service:', value: serviceName, bold: true),
+                        label: AppL10n.pick('Service:', 'الخدمة:'),
+                        value: AppL10n.tr(serviceName),
+                        bold: true,
+                      ),
                       const SizedBox(height: 14),
                       _InvoiceRow(
-                          label: 'Time Taken:', value: timeTaken, bold: true),
+                        label: AppL10n.pick('Time Taken:', 'الوقت المستغرق:'),
+                        value: AppL10n.tr(timeTaken),
+                        bold: true,
+                      ),
                       const SizedBox(height: 16),
                       Divider(
                         color: Colors.white.withValues(alpha: 0.14),
                         height: 1,
                       ),
                       const SizedBox(height: 16),
-                      _InvoiceRow(label: 'Base Price:', value: basePrice),
+                      _InvoiceRow(
+                        label: AppL10n.pick('Base Price:', 'السعر الأساسي:'),
+                        value: AppL10n.tr(basePrice),
+                      ),
                       const SizedBox(height: 12),
                       _InvoiceRow(
-                          label: 'Spare Parts / Extra:', value: extraPrice),
+                        label: AppL10n.pick(
+                          'Spare Parts / Extra:',
+                          'قطع الغيار / إضافات:',
+                        ),
+                        value: AppL10n.tr(extraPrice),
+                      ),
                       const SizedBox(height: 16),
                       Divider(
                         color: Colors.white.withValues(alpha: 0.14),
@@ -121,16 +143,16 @@ class InvoiceSummaryScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          const Text(
-                            'Total Amount',
-                            style: TextStyle(
+                          Text(
+                            AppL10n.pick('Total Amount', 'المبلغ الإجمالي'),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           Text(
-                            totalAmount,
+                            AppL10n.tr(totalAmount),
                             style: const TextStyle(
                               color: AppColors.primary,
                               fontSize: 24,
@@ -153,18 +175,21 @@ class InvoiceSummaryScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: AppColors.emeraldBorder),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: <Widget>[
-                      Icon(
+                      const Icon(
                         Icons.payments_rounded,
                         color: Color(0xFFFDE68A),
                         size: 22,
                       ),
-                      SizedBox(width: 12),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Payment Collected (Cash)',
-                          style: TextStyle(
+                          AppL10n.pick(
+                            'Payment Collected (Cash)',
+                            'تم تحصيل الدفع (نقداً)',
+                          ),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14.5,
                             fontWeight: FontWeight.w700,
@@ -172,8 +197,8 @@ class InvoiceSummaryScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '✓ Paid',
-                        style: TextStyle(
+                        AppL10n.pick('✓ Paid', '✓ مدفوع'),
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
@@ -201,8 +226,8 @@ class InvoiceSummaryScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text(
-                        'Back to Home',
+                      child: Text(
+                        AppL10n.tr('Back to Home'),
                         style: TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,

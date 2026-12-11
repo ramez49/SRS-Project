@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/localization/app_localizations.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/ux_states.dart';
@@ -35,11 +36,11 @@ class AddressesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final AccountController controller = AccountController.instance;
     return Scaffold(
-      appBar: AppBar(title: const Text('Saved addresses')),
+      appBar: AppBar(title: Text(AppL10n.tr('Saved Addresses'))),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _add(context),
         icon: const Icon(Icons.add_location_alt_outlined),
-        label: const Text('Add address'),
+        label: Text(AppL10n.tr('Add New Address')),
       ),
       body: SafeArea(
         child: Center(
@@ -51,10 +52,16 @@ class AddressesScreen extends StatelessWidget {
               builder: (BuildContext context, _) {
                 final List<SavedAddress> addresses = controller.addresses;
                 if (addresses.isEmpty) {
-                  return const AppEmptyWidget(
+                  return AppEmptyWidget(
                     icon: Icons.location_off_outlined,
-                    title: 'No saved addresses',
-                    subtitle: 'Add your home or work address to book faster.',
+                    title: AppL10n.pick(
+                      'No saved addresses',
+                      'لا توجد عناوين محفوظة',
+                    ),
+                    subtitle: AppL10n.pick(
+                      'Add your home or work address to book faster.',
+                      'أضف عنوان منزلك أو عملك للحجز بشكل أسرع.',
+                    ),
                   );
                 }
                 return ListView.separated(
@@ -73,11 +80,11 @@ class AddressesScreen extends StatelessWidget {
                       margin: EdgeInsets.zero,
                       child: ListTile(
                         leading: Icon(_iconFor(a.label)),
-                        title: Text(a.label),
+                        title: Text(AppL10n.tr(a.label)),
                         subtitle: Text('${a.addressLine}\n${a.area}, ${a.city}'),
                         isThreeLine: true,
                         trailing: IconButton(
-                          tooltip: 'Delete address',
+                          tooltip: AppL10n.pick('Delete address', 'حذف العنوان'),
                           icon: const Icon(Icons.delete_outline),
                           onPressed: () => controller.removeAddress(a.id),
                         ),
@@ -116,8 +123,9 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
     super.dispose();
   }
 
-  String? _required(String? v) =>
-      (v == null || v.trim().isEmpty) ? 'This field is required' : null;
+  String? _required(String? v) => (v == null || v.trim().isEmpty)
+      ? AppL10n.tr('This field is required')
+      : null;
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
@@ -150,15 +158,24 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Text(
-                'New address',
+                AppL10n.pick('New address', 'عنوان جديد'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: AppSpacing.lg),
               SegmentedButton<String>(
-                segments: const <ButtonSegment<String>>[
-                  ButtonSegment<String>(value: 'Home', label: Text('Home')),
-                  ButtonSegment<String>(value: 'Work', label: Text('Work')),
-                  ButtonSegment<String>(value: 'Other', label: Text('Other')),
+                segments: <ButtonSegment<String>>[
+                  ButtonSegment<String>(
+                    value: 'Home',
+                    label: Text(AppL10n.pick('Home', 'المنزل')),
+                  ),
+                  ButtonSegment<String>(
+                    value: 'Work',
+                    label: Text(AppL10n.pick('Work', 'العمل')),
+                  ),
+                  ButtonSegment<String>(
+                    value: 'Other',
+                    label: Text(AppL10n.pick('Other', 'أخرى')),
+                  ),
                 ],
                 selected: <String>{_label},
                 onSelectionChanged: (Set<String> s) =>
@@ -167,28 +184,28 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
               const SizedBox(height: AppSpacing.lg),
               AppTextField(
                 controller: _line,
-                label: 'Address',
+                label: AppL10n.pick('Address', 'العنوان'),
                 textInputAction: TextInputAction.next,
                 validator: _required,
               ),
               const SizedBox(height: AppSpacing.md),
               AppTextField(
                 controller: _area,
-                label: 'Area / neighborhood',
+                label: AppL10n.pick('Area / neighborhood', 'المنطقة / الحي'),
                 textInputAction: TextInputAction.next,
                 validator: _required,
               ),
               const SizedBox(height: AppSpacing.md),
               AppTextField(
                 controller: _city,
-                label: 'City',
+                label: AppL10n.pick('City', 'المدينة'),
                 textInputAction: TextInputAction.done,
                 validator: _required,
                 onFieldSubmitted: (_) => _save(),
               ),
               const SizedBox(height: AppSpacing.xl),
               AppButton(
-                label: 'Save address',
+                label: AppL10n.tr('Save Address'),
                 icon: Icons.save_outlined,
                 onPressed: _save,
               ),

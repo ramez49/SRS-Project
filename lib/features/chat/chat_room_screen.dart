@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -84,7 +85,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            widget.thread.technicianName,
+                            AppL10n.tr(widget.thread.technicianName),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16.5,
@@ -92,16 +93,16 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          const Row(
+                          Row(
                             children: <Widget>[
-                              CircleAvatar(
+                              const CircleAvatar(
                                 radius: 4,
                                 backgroundColor: AppColors.primary,
                               ),
-                              SizedBox(width: 6),
+                              const SizedBox(width: 6),
                               Text(
-                                'Online',
-                                style: TextStyle(
+                                AppL10n.tr('Online'),
+                                style: const TextStyle(
                                   color: AppColors.primary,
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
@@ -171,8 +172,11 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                               ),
                               child: Text(
                                 widget.isProviderMode
-                                    ? 'Today, 10:30 AM'
-                                    : 'Today',
+                                    ? AppL10n.pick(
+                                        'Today, 10:30 AM',
+                                        'اليوم، 10:30 صباحاً',
+                                      )
+                                    : AppL10n.tr('Today'),
                                 style: TextStyle(
                                   color: widget.isProviderMode
                                       ? Colors.white70
@@ -233,7 +237,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                                       : const Color(0xFF0F2A23),
                                 ),
                                 decoration: InputDecoration(
-                                  hintText: 'Type a message...',
+                                  hintText: AppL10n.tr('Type a message...'),
                                   hintStyle: TextStyle(
                                     color: widget.isProviderMode
                                         ? Colors.white54

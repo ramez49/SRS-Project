@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 
@@ -40,11 +41,11 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Set Service Budget',
+                        AppL10n.pick('Set Service Budget', 'تحديد ميزانية الخدمة'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -84,7 +85,7 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              widget.serviceName,
+                              AppL10n.tr(widget.serviceName),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
@@ -93,7 +94,10 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Default estimated price based on scope',
+                              AppL10n.pick(
+                                'Default estimated price based on scope',
+                                'السعر التقديري الافتراضي حسب نطاق العمل',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.72),
                                 fontSize: 12.5,
@@ -106,8 +110,8 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Your Offered Budget',
+                Text(
+                  AppL10n.pick('Your Offered Budget', 'الميزانية المقترحة'),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 15.5,
@@ -140,9 +144,9 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      const Text(
-                        'EGP',
-                        style: TextStyle(
+                      Text(
+                        AppL10n.pick('EGP', 'ج.م'),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -186,15 +190,15 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
                           Text(
-                            'Market Average:',
+                            AppL10n.pick('Market Average:', 'متوسط السوق:'),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.75),
                               fontSize: 13.5,
                             ),
                           ),
-                          const Text(
-                            '200 - 300 EGP',
-                            style: TextStyle(
+                          Text(
+                            AppL10n.pick('200 - 300 EGP', '٢٠٠ - ٣٠٠ ج.م'),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
@@ -214,7 +218,10 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Craftsmen accept or negotiate based on this budget.',
+                              AppL10n.pick(
+                                'Craftsmen accept or negotiate based on this budget.',
+                                'يقبل الحرفيون أو يتفاوضون بناءً على هذه الميزانية.',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.72),
                                 fontSize: 13,
@@ -241,9 +248,9 @@ class _SetBudgetScreenState extends State<SetBudgetScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Confirm Price',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.pick('Confirm Price', 'تأكيد السعر'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
                       ),

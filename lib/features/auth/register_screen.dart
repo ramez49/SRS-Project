@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
@@ -96,60 +97,62 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 children: <Widget>[
                   const San3aBackButton(),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Sign Up',
-                    style: TextStyle(
+                  Text(
+                    AppL10n.tr('Sign Up'),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text.rich(
+                  Text.rich(
                     TextSpan(
-                      style: TextStyle(color: Colors.white, fontSize: 15),
+                      style: const TextStyle(color: Colors.white, fontSize: 15),
                       children: <InlineSpan>[
-                        TextSpan(text: 'Create your '),
                         TextSpan(
+                          text: AppL10n.pick('Create your ', 'أنشئ حسابك على '),
+                        ),
+                        const TextSpan(
                           text: 'SAN3A',
                           style: TextStyle(fontWeight: FontWeight.w800),
                         ),
-                        TextSpan(text: ' account'),
+                        TextSpan(text: AppL10n.pick(' account', '')),
                       ],
                     ),
                   ),
                   const SizedBox(height: 22),
-                  const _RegLabel('Full Name'),
+                  _RegLabel(AppL10n.tr('Full Name')),
                   const SizedBox(height: 6),
                   _RegInput(
                     controller: _name,
-                    hint: 'Enter your full name',
+                    hint: AppL10n.tr('Enter your full name'),
                     validator: Validators.fullName,
                   ),
                   const SizedBox(height: 14),
-                  const _RegLabel('Phone Number'),
+                  _RegLabel(AppL10n.tr('Phone Number')),
                   const SizedBox(height: 6),
                   _RegInput(
                     controller: _phone,
-                    hint: 'Enter your Phone Number',
+                    hint: AppL10n.tr('Enter your phone number'),
                     keyboardType: TextInputType.phone,
                     validator: Validators.phone,
                   ),
                   const SizedBox(height: 14),
-                  const _RegLabel('Email'),
+                  _RegLabel(AppL10n.tr('Email')),
                   const SizedBox(height: 6),
                   _RegInput(
                     controller: _email,
-                    hint: 'Enter your Email',
+                    hint: AppL10n.tr('Enter your email'),
                     keyboardType: TextInputType.emailAddress,
                     validator: Validators.email,
                   ),
                   const SizedBox(height: 14),
-                  const _RegLabel('Password'),
+                  _RegLabel(AppL10n.tr('Password')),
                   const SizedBox(height: 6),
                   _RegInput(
                     controller: _password,
-                    hint: 'Create a password',
+                    hint: AppL10n.tr('Create a password'),
                     obscureText: _obscure,
                     validator: Validators.password,
                     suffix: IconButton(
@@ -163,11 +166,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const _RegLabel('Confirm Password'),
+                  _RegLabel(AppL10n.tr('Confirm Password')),
                   const SizedBox(height: 6),
                   _RegInput(
                     controller: _confirm,
-                    hint: 'Confirm password',
+                    hint: AppL10n.tr('Confirm Password'),
                     obscureText: _obscure,
                     validator: (String? v) =>
                         Validators.confirmPassword(v, _password.text),
@@ -196,9 +199,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       color: Colors.white,
                                     ),
                                   )
-                                : const Text(
-                                    'Next >',
-                                    style: TextStyle(
+                                : Text(
+                                    AppL10n.pick('Next >', 'التالي >'),
+                                    style: const TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -224,9 +227,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       color: AppColors.primary,
                                     ),
                                   )
-                                : const Text(
-                                    'Create Account',
-                                    style: TextStyle(
+                                : Text(
+                                    AppL10n.tr('Create Account'),
+                                    style: const TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w700,
                                     ),
@@ -238,7 +241,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     child: Column(
                       children: <Widget>[
                         Text(
-                          'Already have an account?',
+                          AppL10n.tr('Already have an account?'),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 14,
@@ -250,9 +253,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             AppRoutes.login,
                             arguments: widget.role,
                           ),
-                          child: const Text(
-                            'Login here',
-                            style: TextStyle(
+                          child: Text(
+                            AppL10n.pick('Login here', 'سجل دخولك هنا'),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,

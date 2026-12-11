@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -21,11 +22,11 @@ class SecurityIdStatusScreen extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Security & ID Status',
+                        AppL10n.tr('Security & ID Status'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -59,9 +60,12 @@ class SecurityIdStatusScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const Text(
-                              'Account Fully Verified',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.pick(
+                                'Account Fully Verified',
+                                'الحساب موثّق بالكامل',
+                              ),
+                              style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
@@ -69,7 +73,10 @@ class SecurityIdStatusScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Your National ID & selfie are approved.',
+                              AppL10n.pick(
+                                'Your National ID & selfie are approved.',
+                                'تمت الموافقة على بطاقة الرقم القومي وصورة السيلفي.',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.72),
                                 fontSize: 13,
@@ -82,31 +89,49 @@ class SecurityIdStatusScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Submitted Documents',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Submitted Documents', 'المستندات المقدمة'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 14),
-                const _DocRow(
+                _DocRow(
                   icon: Icons.badge_rounded,
-                  title: 'National ID (Front)',
-                  subtitle: 'Verified on Aug 15, 2026',
+                  title: AppL10n.pick(
+                    'National ID (Front)',
+                    'بطاقة الرقم القومي (الأمام)',
+                  ),
+                  subtitle: AppL10n.pick(
+                    'Verified on Aug 15, 2026',
+                    'تم التوثيق في 15 أغسطس 2026',
+                  ),
                 ),
                 const SizedBox(height: 12),
-                const _DocRow(
+                _DocRow(
                   icon: Icons.badge_outlined,
-                  title: 'National ID (Back)',
-                  subtitle: 'Verified on Aug 15, 2026',
+                  title: AppL10n.pick(
+                    'National ID (Back)',
+                    'بطاقة الرقم القومي (الخلف)',
+                  ),
+                  subtitle: AppL10n.pick(
+                    'Verified on Aug 15, 2026',
+                    'تم التوثيق في 15 أغسطس 2026',
+                  ),
                 ),
                 const SizedBox(height: 12),
-                const _DocRow(
+                _DocRow(
                   icon: Icons.camera_alt_rounded,
-                  title: 'Face Verification Selfie',
-                  subtitle: 'Matched with ID successfully',
+                  title: AppL10n.pick(
+                    'Face Verification Selfie',
+                    'صورة سيلفي للتحقق من الوجه',
+                  ),
+                  subtitle: AppL10n.pick(
+                    'Matched with ID successfully',
+                    'تمت المطابقة مع البطاقة بنجاح',
+                  ),
                 ),
                 const Spacer(),
                 SizedBox(
@@ -123,8 +148,11 @@ class SecurityIdStatusScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Request Document Update',
+                    child: Text(
+                      AppL10n.pick(
+                        'Request Document Update',
+                        'طلب تحديث المستند',
+                      ),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,

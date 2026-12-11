@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -30,11 +31,11 @@ class _AllRequestsScreenState extends State<AllRequestsScreen> {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'All Requests',
+                        AppL10n.tr('All Requests'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -50,19 +51,25 @@ class _AllRequestsScreenState extends State<AllRequestsScreen> {
                 child: Row(
                   children: <Widget>[
                     _AllReqTab(
-                      label: _tab == 0 ? 'Pending (6)' : 'Pending',
+                      label: _tab == 0
+                          ? AppL10n.pick('Pending (6)', 'قيد الانتظار (6)')
+                          : AppL10n.tr('Pending'),
                       active: _tab == 0,
                       onTap: () => setState(() => _tab = 0),
                     ),
                     const SizedBox(width: 8),
                     _AllReqTab(
-                      label: _tab == 1 ? 'Accepted (2)' : 'Accepted',
+                      label: _tab == 1
+                          ? AppL10n.pick('Accepted (2)', 'مقبول (2)')
+                          : AppL10n.pick('Accepted', 'مقبول'),
                       active: _tab == 1,
                       onTap: () => setState(() => _tab = 1),
                     ),
                     const SizedBox(width: 8),
                     _AllReqTab(
-                      label: _tab == 2 ? 'Completed (4)' : 'Completed',
+                      label: _tab == 2
+                          ? AppL10n.pick('Completed (4)', 'مكتمل (4)')
+                          : AppL10n.tr('Completed'),
                       active: _tab == 2,
                       onTap: () => setState(() => _tab = 2),
                     ),
@@ -77,9 +84,15 @@ class _AllRequestsScreenState extends State<AllRequestsScreen> {
                     if (_tab == 0) ...<Widget>[
                       _PendingCard(
                         initial: 'Y',
-                        name: 'Youssef Mahmoud',
-                        location: 'El-Mahmoudeya (2 km away)',
-                        quote: '"Power outlet is sparking, need urgent fix."',
+                        name: AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
+                        location: AppL10n.pick(
+                          'El-Mahmoudeya (2 km away)',
+                          'المحمودية (يبعد 2 كم)',
+                        ),
+                        quote: AppL10n.pick(
+                          '"Power outlet is sparking, need urgent fix."',
+                          '"مقبس الكهرباء يخرج شراراً، أحتاج إلى إصلاح عاجل."',
+                        ),
                         urgent: true,
                         onAccept: () => Navigator.of(context)
                             .pushNamed(AppRoutes.activeJob),
@@ -87,20 +100,32 @@ class _AllRequestsScreenState extends State<AllRequestsScreen> {
                       const SizedBox(height: 14),
                       _PendingCard(
                         initial: 'A',
-                        name: 'Ahmed Ali',
-                        location: 'Damanhour (15 km away)',
-                        quote: '"Need installation for 2 new ceiling fans."',
-                        timeAgo: '10 mins ago',
+                        name: AppL10n.pick('Ahmed Ali', 'أحمد علي'),
+                        location: AppL10n.pick(
+                          'Damanhour (15 km away)',
+                          'دمنهور (يبعد 15 كم)',
+                        ),
+                        quote: AppL10n.pick(
+                          '"Need installation for 2 new ceiling fans."',
+                          '"أحتاج لتركيب مروحتي سقف جديدتين."',
+                        ),
+                        timeAgo: AppL10n.pick('10 mins ago', 'منذ 10 دقائق'),
                         onAccept: () => Navigator.of(context)
                             .pushNamed(AppRoutes.activeJob),
                       ),
                       const SizedBox(height: 14),
                       _PendingCard(
                         initial: 'S',
-                        name: 'Sara Tarek',
-                        location: 'Kafr El Dawwar (20 km away)',
-                        quote: '"Kitchen lights are flickering continuously."',
-                        timeAgo: '1 hour ago',
+                        name: AppL10n.pick('Sara Tarek', 'سارة طارق'),
+                        location: AppL10n.pick(
+                          'Kafr El Dawwar (20 km away)',
+                          'كفر الدوار (يبعد 20 كم)',
+                        ),
+                        quote: AppL10n.pick(
+                          '"Kitchen lights are flickering continuously."',
+                          '"إضاءة المطبخ تومض باستمرار."',
+                        ),
+                        timeAgo: AppL10n.pick('1 hour ago', 'منذ ساعة'),
                         onAccept: () => Navigator.of(context)
                             .pushNamed(AppRoutes.activeJob),
                       ),
@@ -144,27 +169,36 @@ class _AllRequestsScreenState extends State<AllRequestsScreen> {
                         ),
                       ),
                     ] else ...<Widget>[
-                      const _CompletedJobCard(
+                      _CompletedJobCard(
                         initial: 'S',
-                        name: 'Sara Tarek',
-                        amount: '+250 EGP',
-                        meta: 'Oct 4, 2026 • Kafr El Dawwar',
+                        name: AppL10n.pick('Sara Tarek', 'سارة طارق'),
+                        amount: AppL10n.pick('+250 EGP', '+250 ج.م'),
+                        meta: AppL10n.pick(
+                          'Oct 4, 2026 • Kafr El Dawwar',
+                          '4 أكتوبر 2026 • كفر الدوار',
+                        ),
                         rating: '5.0',
                       ),
                       const SizedBox(height: 14),
-                      const _CompletedJobCard(
+                      _CompletedJobCard(
                         initial: 'K',
-                        name: 'Khaled Omar',
-                        amount: '+150 EGP',
-                        meta: 'Oct 2, 2026 • Abu Hummad',
+                        name: AppL10n.pick('Khaled Omar', 'خالد عمر'),
+                        amount: AppL10n.pick('+150 EGP', '+150 ج.م'),
+                        meta: AppL10n.pick(
+                          'Oct 2, 2026 • Abu Hummad',
+                          '2 أكتوبر 2026 • أبو حماد',
+                        ),
                         rating: '4.5',
                       ),
                       const SizedBox(height: 14),
-                      const _CompletedJobCard(
+                      _CompletedJobCard(
                         initial: 'N',
-                        name: 'Nourhan Sayed',
-                        amount: '+300 EGP',
-                        meta: 'Sep 28, 2026 • Damanhour',
+                        name: AppL10n.pick('Nourhan Sayed', 'نورهان سيد'),
+                        amount: AppL10n.pick('+300 EGP', '+300 ج.م'),
+                        meta: AppL10n.pick(
+                          'Sep 28, 2026 • Damanhour',
+                          '28 سبتمبر 2026 • دمنهور',
+                        ),
                         rating: '5.0',
                       ),
                     ],

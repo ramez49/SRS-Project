@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -132,9 +133,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         'Specialized in home electrical networks, maintenance, and device repairs.',
                   );
             final bool isArabic = account.locale.languageCode == 'ar';
-            final String firstName = account.profile.firstName.isNotEmpty
+            final String rawFirst = account.profile.firstName.isNotEmpty
                 ? account.profile.firstName
                 : 'Youssef';
+            final String firstName =
+                isArabic && rawFirst == 'Youssef' ? 'يوسف' : rawFirst;
+            final String displayLocation =
+                isArabic && _location == 'El-Mahmoudeya, Beheira'
+                    ? 'أستاد اسوان الرياضي'
+                    : _location;
 
             return SafeArea(
               bottom: false,
@@ -178,7 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               CrossAxisAlignment.start,
                                           children: <Widget>[
                                             Text(
-                                              'Your Location',
+                                              AppL10n.pick('Your Location', 'موقعك'),
                                               style: TextStyle(
                                                 color: Colors.white
                                                     .withValues(alpha: 0.8),
@@ -190,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               children: <Widget>[
                                                 Flexible(
                                                   child: Text(
-                                                    _location,
+                                                    displayLocation,
                                                     maxLines: 1,
                                                     overflow:
                                                         TextOverflow.ellipsis,
@@ -220,8 +227,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(width: 8),
                               GestureDetector(
-                                onTap: () => Navigator.of(context).pushNamed(
-                                  AppRoutes.settings,
+                                onTap: () => account.setLocale(
+                                  isArabic
+                                      ? const Locale('en')
+                                      : const Locale('ar'),
                                 ),
                                 child: Container(
                                   height: 36,
@@ -260,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      'Welcome, $firstName 👋',
+                                      AppL10n.welcomeUser(firstName),
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 22,
@@ -269,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'What service do you need today?',
+                                      AppL10n.tr('What service do you need today?'),
                                       style: TextStyle(
                                         color: Colors.white
                                             .withValues(alpha: 0.85),
@@ -310,18 +319,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(26),
                               ),
-                              child: const Row(
+                              child: Row(
                                 children: <Widget>[
                                   Expanded(
                                     child: Text(
-                                      'Search for plumber, electrician...',
-                                      style: TextStyle(
+                                      AppL10n.tr(
+                                        'Search for plumber, electrician...',
+                                      ),
+                                      style: const TextStyle(
                                         color: Color(0xFF94A3B8),
                                         fontSize: 14,
                                       ),
                                     ),
                                   ),
-                                  Icon(
+                                  const Icon(
                                     Icons.search_rounded,
                                     color: Color(0xFF94A3B8),
                                     size: 24,
@@ -343,9 +354,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
-                              const Text(
-                                'Categories',
-                                style: TextStyle(
+                              Text(
+                                AppL10n.tr('Categories'),
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
@@ -353,9 +364,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               GestureDetector(
                                 onTap: _openAllServices,
-                                child: const Text(
-                                  'View All',
-                                  style: TextStyle(
+                                child: Text(
+                                  AppL10n.pick('View All', 'عرض الكل'),
+                                  style: const TextStyle(
                                     color: AppColors.primary,
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w700,
@@ -396,7 +407,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                       const SizedBox(height: 10),
                                       Text(
-                                        item.title,
+                                        AppL10n.tr(item.title),
                                         textAlign: TextAlign.center,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -413,11 +424,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             },
                           ),
                           const SizedBox(height: 24),
-                          const Align(
-                            alignment: Alignment.centerLeft,
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
                             child: Text(
-                              'Top Rated',
-                              style: TextStyle(
+                              AppL10n.tr('Top Rated'),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -449,7 +460,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                           CrossAxisAlignment.start,
                                       children: <Widget>[
                                         Text(
-                                          topTech.name,
+                                          isArabic &&
+                                                  topTech.name == 'Ahmed Hassan'
+                                              ? 'أحمد حسن'
+                                              : topTech.name,
                                           style: const TextStyle(
                                             color: Color(0xFF0F2A23),
                                             fontSize: 16,
@@ -460,7 +474,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         Row(
                                           children: <Widget>[
                                             Text(
-                                              '${topTech.profession} • ',
+                                              '${AppL10n.tr(topTech.profession)} • ',
                                               style: const TextStyle(
                                                 color: Color(0xFF64748B),
                                                 fontSize: 13,
@@ -505,9 +519,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                     ),
-                                    child: const Text(
-                                      'Book Now',
-                                      style: TextStyle(
+                                    child: Text(
+                                      AppL10n.tr('Book Now'),
+                                      style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
                                       ),

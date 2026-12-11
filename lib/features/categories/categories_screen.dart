@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -85,11 +86,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'All Service',
+                        AppL10n.tr('All Service'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
@@ -107,7 +108,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   onChanged: (_) => setState(() {}),
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'Search for plumber, electrician...',
+                    hintText: AppL10n.tr('Search for plumber, electrician...'),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14,
@@ -162,7 +163,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                             ),
                           ),
                           child: Text(
-                            f.value,
+                            AppL10n.tr(f.value),
                             style: TextStyle(
                               color: active
                                   ? Colors.white
@@ -205,7 +206,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                       children: <Widget>[
                                         Expanded(
                                           child: Text(
-                                            t.name,
+                                            AppL10n.tr(t.name),
                                             style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 16,
@@ -224,7 +225,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                                 BorderRadius.circular(8),
                                           ),
                                           child: Text(
-                                            t.profession,
+                                            AppL10n.tr(t.profession),
                                             style: const TextStyle(
                                               color: AppColors.primary,
                                               fontSize: 11.5,
@@ -238,7 +239,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                     Row(
                                       children: <Widget>[
                                         Text(
-                                          '${t.inspectionFee} EGP',
+                                          AppL10n.egpAmount(t.inspectionFee),
                                           style: const TextStyle(
                                             color: AppColors.primary,
                                             fontSize: 14,
@@ -246,7 +247,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                           ),
                                         ),
                                         Text(
-                                          ' / hr ',
+                                          AppL10n.pick(' / hr ', ' / ساعة '),
                                           style: TextStyle(
                                             color: Colors.white
                                                 .withValues(alpha: 0.72),
@@ -260,7 +261,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                         ),
                                         const SizedBox(width: 2),
                                         Text(
-                                          '${t.rating.toStringAsFixed(1)} (${t.reviewCount} reviews)',
+                                          '${t.rating.toStringAsFixed(1)} ${AppL10n.reviewsCount(t.reviewCount)}',
                                           style: TextStyle(
                                             color: Colors.white
                                                 .withValues(alpha: 0.75),
@@ -292,9 +293,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                   color: Colors.white70,
                                   size: 18,
                                 ),
-                                label: const Text(
-                                  'View Profile',
-                                  style: TextStyle(
+                                label: Text(
+                                  AppL10n.pick('View Profile', 'عرض الملف'),
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w600,
@@ -321,8 +322,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                child: const Text(
-                                  'Book Now',
+                                child: Text(
+                                  AppL10n.tr('Book Now'),
                                   style: TextStyle(
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w700,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -26,11 +27,23 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
 
   void _submit() {
     if (_subject.text.trim().isEmpty || _message.text.trim().isEmpty) {
-      showMessage(context, 'Please fill in both subject and message.',
-          isError: true);
+      showMessage(
+        context,
+        AppL10n.pick(
+          'Please fill in both subject and message.',
+          'يرجى إدخال الموضوع والرسالة.',
+        ),
+        isError: true,
+      );
       return;
     }
-    showMessage(context, 'Message sent! We will reply within 24 hours.');
+    showMessage(
+      context,
+      AppL10n.pick(
+        'Message sent! We will reply within 24 hours.',
+        'تم إرسال الرسالة! سنرد عليك خلال 24 ساعة.',
+      ),
+    );
     Navigator.of(context).pop();
   }
 
@@ -47,11 +60,11 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Email Us',
+                        AppL10n.tr('Email Us'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -62,9 +75,9 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Send us a message',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Send us a message', 'أرسل لنا رسالة'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w800,
@@ -72,16 +85,19 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  "We'll get back to you within 24 hours.",
+                  AppL10n.pick(
+                    "We'll get back to you within 24 hours.",
+                    'سنرد عليك خلال 24 ساعة.',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.8),
                     fontSize: 13.5,
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text(
-                  'Subject',
-                  style: TextStyle(
+                Text(
+                  AppL10n.tr('Subject'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -92,7 +108,10 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                   controller: _subject,
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'e.g., Problem with my recent booking',
+                    hintText: AppL10n.pick(
+                      'e.g., Problem with my recent booking',
+                      'مثال: مشكلة في طلبي الأخير',
+                    ),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14,
@@ -110,9 +129,9 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  'Your Message',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Your Message', 'رسالتك'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -124,7 +143,10 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                   maxLines: 5,
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'Describe your issue in detail...',
+                    hintText: AppL10n.pick(
+                      'Describe your issue in detail...',
+                      'اشرح مشكلتك بالتفصيل...',
+                    ),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14,
@@ -139,8 +161,8 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  'Attachments (Optional)',
+                Text(
+                  AppL10n.pick('Attachments (Optional)', 'المرفقات (اختياري)'),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -173,7 +195,10 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                         Text(
                           _attached
                               ? 'screenshot_attached.png'
-                              : 'Upload a screenshot or file',
+                              : AppL10n.pick(
+                                  'Upload a screenshot or file',
+                                  'ارفع لقطة شاشة أو ملف',
+                                ),
                           style: TextStyle(
                             color: _attached
                                 ? AppColors.primaryDark
@@ -200,8 +225,8 @@ class _EmailUsScreenState extends State<EmailUsScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Send Message',
+                    child: Text(
+                      AppL10n.pick('Send Message', 'إرسال الرسالة'),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,

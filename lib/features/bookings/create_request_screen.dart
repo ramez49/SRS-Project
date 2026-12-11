@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -106,11 +107,11 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Booking Details',
+                        AppL10n.tr('Booking Details'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -125,9 +126,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
                   children: <Widget>[
-                    const Text(
-                      'Service Location',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.tr('Service Location'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -162,7 +163,10 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            _location,
+                            AppL10n.isAr &&
+                                    _location == 'Itay Al Barud, Station St'
+                                ? 'أمس في المحمودية'
+                                : _location,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.85),
                               fontSize: 13.5,
@@ -171,9 +175,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                         ),
                         GestureDetector(
                           onTap: _changeLocation,
-                          child: const Text(
-                            'Change',
-                            style: TextStyle(
+                          child: Text(
+                            AppL10n.tr('Change'),
+                            style: const TextStyle(
                               color: AppColors.primary,
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -183,9 +187,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                       ],
                     ),
                     const SizedBox(height: 22),
-                    const Text(
-                      'Select Date',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.tr('Select Date'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -196,11 +200,18 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                       children: List<Widget>.generate(_dates.length, (int i) {
                         final bool active = i == _selectedDateIdx;
                         final MapEntry<String, String> d = _dates[i];
+                        final String dateLabel = AppL10n.isAr
+                            ? (i == 0
+                                ? 'اليوم'
+                                : i == 1
+                                    ? 'توم'
+                                    : 'شمس')
+                            : d.key;
                         return GestureDetector(
                           onTap: () => setState(() => _selectedDateIdx = i),
                           child: Container(
                             width: 72,
-                            margin: const EdgeInsets.only(right: 14),
+                            margin: const EdgeInsetsDirectional.only(end: 14),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             decoration: BoxDecoration(
                               color: active ? AppColors.primary : Colors.white,
@@ -209,7 +220,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                             child: Column(
                               children: <Widget>[
                                 Text(
-                                  d.key,
+                                  dateLabel,
                                   style: TextStyle(
                                     color: active
                                         ? Colors.white
@@ -236,9 +247,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                       }),
                     ),
                     const SizedBox(height: 22),
-                    const Text(
-                      'Select Time',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.tr('Select Time'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -248,11 +259,20 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                     Row(
                       children: List<Widget>.generate(_times.length, (int i) {
                         final bool active = i == _selectedTimeIdx;
+                        final String timeLabel = AppL10n.isAr
+                            ? (i == 0
+                                ? '10:00 صباحاً'
+                                : i == 1
+                                    ? '1:00 مساءً'
+                                    : '04:30 مساءً')
+                            : _times[i];
                         return Expanded(
                           child: GestureDetector(
                             onTap: () => setState(() => _selectedTimeIdx = i),
                             child: Container(
-                              margin: EdgeInsets.only(right: i < 2 ? 10 : 0),
+                              margin: EdgeInsetsDirectional.only(
+                                end: i < 2 ? 10 : 0,
+                              ),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               decoration: BoxDecoration(
                                 color:
@@ -261,7 +281,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                _times[i],
+                                timeLabel,
                                 style: TextStyle(
                                   color: active
                                       ? Colors.white
@@ -276,9 +296,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                       }),
                     ),
                     const SizedBox(height: 22),
-                    const Text(
-                      'Problem Description',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('Problem Description', 'وصف جيد'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -290,7 +310,10 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                       maxLines: 4,
                       style: const TextStyle(color: Color(0xFF0F2A23)),
                       decoration: InputDecoration(
-                        hintText: 'Type details here...',
+                        hintText: AppL10n.pick(
+                          'Type details here...',
+                          'اكتب التفاصيل هنا...',
+                        ),
                         hintStyle: const TextStyle(
                           color: Color(0xFF94A3B8),
                           fontSize: 14,
@@ -327,9 +350,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            const Text(
-                              'Inspection Fee',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.tr('Inspection Fee'),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
@@ -340,7 +363,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
                                 Text(
-                                  '$_fee EGP',
+                                  AppL10n.egpAmount(_fee),
                                   style: const TextStyle(
                                     color: Color(0xFF052E20),
                                     fontSize: 16,
@@ -373,8 +396,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text(
-                            'Confirm Booking',
+                          child: Text(
+                            AppL10n.pick('Confirm Booking', 'تأكيد الطلب'),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,

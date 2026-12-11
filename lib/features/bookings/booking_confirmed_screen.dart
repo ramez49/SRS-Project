@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -39,10 +40,10 @@ class BookingConfirmedScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
-                const Text(
-                  'Booking Confirmed!',
+                Text(
+                  AppL10n.tr('Booking Confirmed!'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 27,
                     fontWeight: FontWeight.w800,
@@ -50,7 +51,9 @@ class BookingConfirmedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '$firstName is on his way to your location.',
+                  AppL10n.isAr
+                      ? '${firstName == 'Mahmoud' ? 'محمود' : firstName} في طريقه إلى موقعك.'
+                      : '$firstName is on his way to your location.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
@@ -76,8 +79,8 @@ class BookingConfirmedScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Track Order',
+                    child: Text(
+                      AppL10n.tr('Track Order'),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
@@ -104,8 +107,8 @@ class BookingConfirmedScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Back to Home',
+                    child: Text(
+                      AppL10n.tr('Back to Home'),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,

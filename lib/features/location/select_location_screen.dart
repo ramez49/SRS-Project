@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 
 /// Route: AppRoutes.selectLocation ('/location/select') — matches Frame-4.png.
@@ -52,17 +53,19 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                   children: <Widget>[
                     IconButton(
                       onPressed: () => Navigator.of(context).maybePop(),
-                      icon: const Icon(
-                        Icons.chevron_left_rounded,
-                        color: Color(0xFF0F2A23),
+                      icon: Icon(
+                        AppL10n.isAr
+                            ? Icons.chevron_right_rounded
+                            : Icons.chevron_left_rounded,
+                        color: const Color(0xFF0F2A23),
                         size: 30,
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Select Location',
+                        AppL10n.tr('Select Location'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Color(0xFF0F2A23),
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -78,7 +81,10 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                   onSubmitted: _updateLocationFromSearch,
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'Search for area, street name...',
+                    hintText: AppL10n.pick(
+                      'Search for area, street name...',
+                      'ابحث عن المنطقة أو اسم الشارع...',
+                    ),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14.5,
@@ -141,8 +147,8 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                           ],
                         ),
                       ),
-                      Positioned(
-                        right: 18,
+                      PositionedDirectional(
+                        end: 18,
                         bottom: 24,
                         child: FloatingActionButton.small(
                           backgroundColor: Colors.white,
@@ -185,9 +191,9 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Selected Location',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Selected Location', 'الموقع المحدد'),
+                  style: const TextStyle(
                     color: Color(0xFF0F2A23),
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -196,8 +202,11 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                 const SizedBox(height: 4),
                 Text(
                   _selectedName == widget.initialLocation
-                      ? 'Drag the pin to set your exact location...'
-                      : _selectedName,
+                      ? AppL10n.pick(
+                          'Drag the pin to set your exact location...',
+                          'اسحب الدبوس لتحديد موقعك بدقة...',
+                        )
+                      : AppL10n.tr(_selectedName),
                   style: const TextStyle(
                     color: Color(0xFF64748B),
                     fontSize: 14,
@@ -217,9 +226,9 @@ class _SelectLocationScreenState extends State<SelectLocationScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Confirm Location',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.tr('Confirm Location'),
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -20,11 +21,11 @@ class HelpSupportScreen extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Help & Support',
+                        AppL10n.tr('Help & Support'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -49,9 +50,9 @@ class HelpSupportScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text(
-                  'How can we help you?',
-                  style: TextStyle(
+                Text(
+                  AppL10n.tr('How can we help you?'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -65,7 +66,7 @@ class HelpSupportScreen extends StatelessWidget {
                         icon: Icons.check_rounded,
                         iconBg: const Color(0xFFDCFCE7),
                         iconColor: AppColors.primary,
-                        label: 'Chat with us',
+                        label: AppL10n.pick('Chat with us', 'تحدث معنا'),
                         onTap: () => Navigator.of(context)
                             .pushNamed(AppRoutes.supportChat),
                       ),
@@ -76,7 +77,7 @@ class HelpSupportScreen extends StatelessWidget {
                         icon: Icons.mail_outline_rounded,
                         iconBg: const Color(0xFFFEE2E2),
                         iconColor: const Color(0xFFEF4444),
-                        label: 'Email us',
+                        label: AppL10n.pick('Email us', 'راسلنا بالبريد'),
                         onTap: () =>
                             Navigator.of(context).pushNamed(AppRoutes.emailUs),
                       ),

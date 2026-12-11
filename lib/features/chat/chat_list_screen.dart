@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -35,12 +36,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
           bottom: false,
           child: Column(
             children: <Widget>[
-              const Padding(
-                padding: EdgeInsets.fromLTRB(20, 12, 20, 20),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
                 child: Center(
                   child: Text(
-                    'Inbox',
-                    style: TextStyle(
+                    AppL10n.tr('Inbox'),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 21,
                       fontWeight: FontWeight.w800,
@@ -55,7 +56,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   onChanged: (_) => setState(() {}),
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'Search messages...',
+                    hintText: AppL10n.tr('Search messages...'),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14.5,
@@ -88,7 +89,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     if (threads.isEmpty) {
                       return Center(
                         child: Text(
-                          'No conversations yet',
+                          AppL10n.pick(
+                            'No conversations yet',
+                            'لا توجد محادثات بعد',
+                          ),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.78),
                             fontSize: 15,
@@ -130,7 +134,11 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                         CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text(
-                                        thread.technicianName,
+                                        AppL10n.isAr &&
+                                                thread.technicianName ==
+                                                    'Ahmed Hassan'
+                                            ? 'أحمد حسن'
+                                            : thread.technicianName,
                                         style: const TextStyle(
                                           color: Color(0xFF0F2A23),
                                           fontSize: 16,
@@ -139,7 +147,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        thread.lastMessage,
+                                        AppL10n.tr(thread.lastMessage),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
@@ -201,7 +209,9 @@ class _ChatListScreenState extends State<ChatListScreen> {
   String _formatTime(DateTime dt) {
     final int h = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
     final String m = dt.minute.toString().padLeft(2, '0');
-    final String suffix = dt.hour >= 12 ? 'PM' : 'AM';
+    final String suffix = AppL10n.isAr
+        ? (dt.hour >= 12 ? 'مساءً' : 'صباحاً')
+        : (dt.hour >= 12 ? 'PM' : 'AM');
     return '$h:$m $suffix';
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -22,11 +23,11 @@ class JobArrivedScreen extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Job Status',
+                        AppL10n.pick('Job Status', 'حالة الطلب'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -61,9 +62,9 @@ class JobArrivedScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text(
-                  'You have arrived!',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('You have arrived!', 'لقد وصلت!'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 25,
                     fontWeight: FontWeight.w800,
@@ -71,7 +72,10 @@ class JobArrivedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "We've notified Youssef that you are outside.",
+                  AppL10n.pick(
+                    "We've notified Youssef that you are outside.",
+                    'تم إشعار يوسف بوصولك بالخارج.',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontSize: 14,
@@ -87,9 +91,9 @@ class JobArrivedScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: <Widget>[
-                      const Row(
+                      Row(
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 21,
                             backgroundColor: Color(0xFF073123),
                             child: Text(
@@ -100,20 +104,20 @@ class JobArrivedScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(width: 12),
+                          const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                'Youssef Mahmoud',
-                                style: TextStyle(
+                                AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                               Text(
-                                'El-Mahmoudeya, Beheira',
+                                AppL10n.tr('El-Mahmoudeya, Beheira'),
                                 style: TextStyle(
                                   color: Colors.white60,
                                   fontSize: 13,
@@ -149,7 +153,7 @@ class JobArrivedScreen extends StatelessWidget {
                                   Icons.chat_bubble_rounded,
                                   size: 17,
                                 ),
-                                label: const Text('Message'),
+                                label: Text(AppL10n.pick('Message', 'رسالة')),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.declineNavy,
                                   foregroundColor: Colors.white,
@@ -174,7 +178,7 @@ class JobArrivedScreen extends StatelessWidget {
                                   },
                                 ),
                                 icon: const Icon(Icons.phone_rounded, size: 17),
-                                label: const Text('Call'),
+                                label: Text(AppL10n.tr('Call')),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.declineNavy,
                                   foregroundColor: Colors.white,
@@ -211,9 +215,9 @@ class JobArrivedScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const Text(
-                              'Safety First',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.pick('Safety First', 'السلامة أولاً'),
+                              style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -221,7 +225,10 @@ class JobArrivedScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Please ensure the workspace is safe before starting.',
+                              AppL10n.pick(
+                                'Please ensure the workspace is safe before starting.',
+                                'يرجى التأكد من أمان مكان العمل قبل البدء.',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.72),
                                 fontSize: 12.5,
@@ -241,8 +248,8 @@ class JobArrivedScreen extends StatelessWidget {
                     onPressed: () => Navigator.of(context)
                         .pushReplacementNamed(AppRoutes.jobInProgress),
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text(
-                      'Start Job',
+                    label: Text(
+                      AppL10n.tr('Start Job'),
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,

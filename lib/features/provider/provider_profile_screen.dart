@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -17,10 +18,10 @@ class ProviderProfileScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
             children: <Widget>[
-              const Center(
+              Center(
                 child: Text(
-                  'Profile',
-                  style: TextStyle(
+                  AppL10n.tr('Profile'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w800,
@@ -49,10 +50,10 @@ class ProviderProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              const Center(
+              Center(
                 child: Text(
-                  'Fares Ayman',
-                  style: TextStyle(
+                  AppL10n.pick('Fares Ayman', 'فارس أيمن'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -60,26 +61,26 @@ class ProviderProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              const Center(
+              Center(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Text(
-                      'Master Electrician ',
-                      style: TextStyle(
+                      AppL10n.pick('Master Electrician ', 'كهربائي محترف '),
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Icon(
+                    const Icon(
                       Icons.verified_user_rounded,
                       color: Color(0xFFEF4444),
                       size: 16,
                     ),
                     Text(
-                      ' Verified',
-                      style: TextStyle(
+                      AppL10n.pick(' Verified', ' موثّق'),
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
@@ -89,36 +90,36 @@ class ProviderProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              const Row(
+              Row(
                 children: <Widget>[
                   Expanded(
                     child: _StatBox(
                       top: '★ 4.9',
                       topColor: Colors.white,
-                      bottom: '142 Reviews',
+                      bottom: AppL10n.pick('142 Reviews', '142 تقييمًا'),
                     ),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: _StatBox(
                       top: '142',
                       topColor: AppColors.primary,
-                      bottom: 'Jobs Done',
+                      bottom: AppL10n.pick('Jobs Done', 'أعمال منجزة'),
                     ),
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: _StatBox(
-                      top: '5 Yrs',
+                      top: AppL10n.pick('5 Yrs', '5 سنوات'),
                       topColor: Colors.white,
-                      bottom: 'Experience',
+                      bottom: AppL10n.pick('Experience', 'الخبرة'),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 22),
-              const Text(
-                'Recent Work Photos',
+              Text(
+                AppL10n.pick('Recent Work Photos', 'صور الأعمال الحديثة'),
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 17,
@@ -143,7 +144,10 @@ class ProviderProfileScreen extends StatelessWidget {
               _ProfileActionTile(
                 icon: Icons.location_on_rounded,
                 iconColor: Colors.redAccent,
-                title: 'Change Work Area & Radius',
+                title: AppL10n.pick(
+                  'Change Work Area & Radius',
+                  'تغيير منطقة ونطاق العمل',
+                ),
                 onTap: () => Navigator.of(context).pushNamed(
                   AppRoutes.workArea,
                   arguments: true,
@@ -153,7 +157,10 @@ class ProviderProfileScreen extends StatelessWidget {
               _ProfileActionTile(
                 icon: Icons.lock_rounded,
                 iconColor: const Color(0xFFFACC15),
-                title: 'Security & ID Verification',
+                title: AppL10n.pick(
+                  'Security & ID Verification',
+                  'الأمان والتحقق من الهوية',
+                ),
                 onTap: () => Navigator.of(context)
                     .pushNamed(AppRoutes.securityIdStatus),
               ),
@@ -175,9 +182,12 @@ class ProviderProfileScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text(
-                    'Log Out',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  child: Text(
+                    AppL10n.tr('Log Out'),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

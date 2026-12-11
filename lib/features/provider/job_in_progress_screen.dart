@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -53,21 +54,21 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Row(
+                Row(
                   children: <Widget>[
-                    SizedBox(width: 40),
+                    const SizedBox(width: 40),
                     Expanded(
                       child: Text(
-                        'Job In Progress',
+                        AppL10n.tr('Job In Progress'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 40,
                       child: Center(
                         child: CircleAvatar(
@@ -133,9 +134,9 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            const Text(
-                              'Time Elapsed',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.pick('Time Elapsed', 'الوقت المنقضي'),
+                              style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 13.5,
                               ),
@@ -171,10 +172,10 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Youssef Mahmoud',
-                          style: TextStyle(
+                          AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -234,9 +235,9 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                 const SizedBox(height: 18),
                 Row(
                   children: <Widget>[
-                    const Text(
-                      'Proof of Work',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('Proof of Work', 'إثبات إنجاز العمل'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 15.5,
                         fontWeight: FontWeight.w800,
@@ -252,9 +253,9 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         color: const Color(0xFF451A1A),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Text(
-                        'Required',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.pick('Required', 'مطلوب'),
+                        style: const TextStyle(
                           color: Color(0xFFFCA5A5),
                           fontSize: 11.5,
                           fontWeight: FontWeight.w700,
@@ -292,8 +293,14 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         const SizedBox(height: 10),
                         Text(
                           _photoTaken
-                              ? 'Finished job photo attached'
-                              : 'Take a photo of the finished job',
+                              ? AppL10n.pick(
+                                  'Finished job photo attached',
+                                  'تم إرفاق صورة العمل المكتمل',
+                                )
+                              : AppL10n.pick(
+                                  'Take a photo of the finished job',
+                                  'التقط صورة للعمل المكتمل',
+                                ),
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 14.5,
@@ -302,7 +309,10 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'This protects you and reassures the client.',
+                          AppL10n.pick(
+                            'This protects you and reassures the client.',
+                            'هذا يحميك ويطمئن العميل.',
+                          ),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.65),
                             fontSize: 12,
@@ -313,20 +323,23 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text.rich(
+                Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
-                        text: 'Additional Costs / Parts ',
-                        style: TextStyle(
+                        text: AppL10n.pick(
+                          'Additional Costs / Parts ',
+                          'تكاليف إضافية / قطع غيار ',
+                        ),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       TextSpan(
-                        text: '(Optional)',
-                        style: TextStyle(
+                        text: AppL10n.pick('(Optional)', '(اختياري)'),
+                        style: const TextStyle(
                           color: Colors.white60,
                           fontSize: 13,
                         ),
@@ -354,8 +367,14 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         const SizedBox(width: 10),
                         Text(
                           _extraPartsCost == 0
-                              ? 'Add spare parts & receipts'
-                              : 'Spare parts added (+$_extraPartsCost EGP)',
+                              ? AppL10n.pick(
+                                  'Add spare parts & receipts',
+                                  'إضافة قطع غيار وإيصالات',
+                                )
+                              : AppL10n.pick(
+                                  'Spare parts added (+$_extraPartsCost EGP)',
+                                  'تمت إضافة قطع غيار (+$_extraPartsCost ج.م)',
+                                ),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 14,
@@ -379,12 +398,15 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      const Text(
-                        'Base Price:',
-                        style: TextStyle(color: Colors.white70, fontSize: 14),
+                      Text(
+                        AppL10n.pick('Base Price:', 'السعر الأساسي:'),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 14,
+                        ),
                       ),
                       Text(
-                        '${250 + _extraPartsCost} EGP',
+                        AppL10n.egpAmount(250 + _extraPartsCost),
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 17,
@@ -416,8 +438,11 @@ class _JobInProgressScreenState extends State<JobInProgressScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Finish Job & Create Invoice',
+                    child: Text(
+                      AppL10n.pick(
+                        'Finish Job & Create Invoice',
+                        'إنهاء العمل وإنشاء الفاتورة',
+                      ),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w800,

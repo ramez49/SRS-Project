@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import 'provider_home_screen.dart';
 import 'provider_profile_screen.dart';
@@ -45,25 +46,25 @@ class _ProviderShellState extends State<ProviderShell> {
               children: <Widget>[
                 _ProviderNavItem(
                   icon: Icons.home_rounded,
-                  label: 'Home',
+                  label: AppL10n.tr('Home'),
                   selected: _index == 0,
                   onTap: () => setState(() => _index = 0),
                 ),
                 _ProviderNavItem(
                   icon: Icons.receipt_long_rounded,
-                  label: 'Requests',
+                  label: AppL10n.tr('Requests'),
                   selected: _index == 1,
                   onTap: () => setState(() => _index = 1),
                 ),
                 _ProviderNavItem(
                   icon: Icons.account_balance_wallet_rounded,
-                  label: 'Wallet',
+                  label: AppL10n.tr('Wallet'),
                   selected: _index == 2,
                   onTap: () => setState(() => _index = 2),
                 ),
                 _ProviderNavItem(
                   icon: Icons.person_outline_rounded,
-                  label: 'Profile',
+                  label: AppL10n.tr('Profile'),
                   selected: _index == 3,
                   onTap: () => setState(() => _index = 3),
                 ),

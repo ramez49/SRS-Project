@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -36,11 +37,11 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Update Document',
+                        AppL10n.tr('Update Document'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -61,9 +62,12 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Text(
-                        'Re-verification Required',
-                        style: TextStyle(
+                      Text(
+                        AppL10n.pick(
+                          'Re-verification Required',
+                          'مطلوب إعادة التحقق',
+                        ),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 15.5,
                           fontWeight: FontWeight.w800,
@@ -71,7 +75,10 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Updating documents will temporarily pause new job requests.',
+                        AppL10n.pick(
+                          'Updating documents will temporarily pause new job requests.',
+                          'سيؤدي تحديث المستندات إلى إيقاف استقبال الطلبات مؤقتاً.',
+                        ),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.72),
                           fontSize: 12.5,
@@ -81,9 +88,12 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Select Document to Update',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick(
+                    'Select Document to Update',
+                    'اختر المستند المراد تحديثه',
+                  ),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 15.5,
                     fontWeight: FontWeight.w800,
@@ -92,20 +102,26 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                 const SizedBox(height: 12),
                 _DocOption(
                   icon: Icons.badge_rounded,
-                  label: 'National ID (Front & Back)',
+                  label: AppL10n.pick(
+                    'National ID (Front & Back)',
+                    'بطاقة الرقم القومي (الأمام والخلف)',
+                  ),
                   selected: _selectedDoc == 0,
                   onTap: () => setState(() => _selectedDoc = 0),
                 ),
                 const SizedBox(height: 10),
                 _DocOption(
                   icon: Icons.camera_alt_rounded,
-                  label: 'Face Verification Selfie',
+                  label: AppL10n.pick(
+                    'Face Verification Selfie',
+                    'صورة سيلفي للتحقق من الوجه',
+                  ),
                   selected: _selectedDoc == 1,
                   onTap: () => setState(() => _selectedDoc = 1),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Upload New Photos',
+                Text(
+                  AppL10n.pick('Upload New Photos', 'رفع صور جديدة'),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 15.5,
@@ -138,8 +154,14 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                         const SizedBox(height: 10),
                         Text(
                           _uploaded
-                              ? 'New document photo uploaded'
-                              : 'Tap to upload clear photo',
+                              ? AppL10n.pick(
+                                  'New document photo uploaded',
+                                  'تم رفع صورة المستند الجديد',
+                                )
+                              : AppL10n.pick(
+                                  'Tap to upload clear photo',
+                                  'اضغط لرفع صورة واضحة',
+                                ),
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 14.5,
@@ -148,7 +170,10 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Supports: JPG, PNG (Max 10MB)',
+                          AppL10n.pick(
+                            'Supports: JPG, PNG (Max 10MB)',
+                            'يدعم: JPG, PNG (بحد أقصى 10 ميجابايت)',
+                          ),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.65),
                             fontSize: 12,
@@ -159,9 +184,12 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  'Reason for Update (Optional)',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick(
+                    'Reason for Update (Optional)',
+                    'سبب التحديث (اختياري)',
+                  ),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
@@ -172,7 +200,10 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                   controller: _reason,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'e.g., Renewed ID / Changed appearance...',
+                    hintText: AppL10n.pick(
+                      'e.g., Renewed ID / Changed appearance...',
+                      'مثال: تجديد البطاقة / تغيير المظهر...',
+                    ),
                     hintStyle: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 13.5,
@@ -195,7 +226,13 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                   height: 54,
                   child: ElevatedButton(
                     onPressed: () {
-                      showMessage(context, 'Document update submitted for review');
+                      showMessage(
+                        context,
+                        AppL10n.pick(
+                          'Document update submitted for review',
+                          'تم إرسال طلب تحديث المستند للمراجعة',
+                        ),
+                      );
                       Navigator.of(context).pop();
                     },
                     style: ElevatedButton.styleFrom(
@@ -206,8 +243,8 @@ class _UpdateDocumentScreenState extends State<UpdateDocumentScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Submit for Review',
+                    child: Text(
+                      AppL10n.tr('Submit for Review'),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w800,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -27,7 +28,9 @@ class _ProviderRequestsScreenState extends State<ProviderRequestsScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
                 child: Center(
                   child: Text(
-                    _showHistory ? 'Service History' : 'My Requests',
+                    _showHistory
+                        ? AppL10n.pick('Service History', 'سجل الخدمات')
+                        : AppL10n.pick('My Requests', 'طلباتي'),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 21,
@@ -41,13 +44,15 @@ class _ProviderRequestsScreenState extends State<ProviderRequestsScreen> {
                 child: Row(
                   children: <Widget>[
                     _ReqTab(
-                      label: _showHistory ? 'Pending' : 'Pending (3)',
+                      label: _showHistory
+                          ? AppL10n.tr('Pending')
+                          : AppL10n.pick('Pending (3)', 'قيد الانتظار (3)'),
                       active: !_showHistory,
                       onTap: () => setState(() => _showHistory = false),
                     ),
                     const SizedBox(width: 12),
                     _ReqTab(
-                      label: 'History (3)',
+                      label: AppL10n.pick('History (3)', 'السجل (3)'),
                       active: _showHistory,
                       onTap: () => setState(() => _showHistory = true),
                     ),
@@ -59,29 +64,56 @@ class _ProviderRequestsScreenState extends State<ProviderRequestsScreen> {
                 child: _showHistory
                     ? ListView(
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
-                        children: const <Widget>[
+                        children: <Widget>[
                           _HistoryCard(
-                            title: 'Electrical Repair',
-                            price: '250 EGP',
-                            craftsman: 'Craftsman: Mahmoud Ahmed',
-                            date: 'Oct 5, 2026 • Completed Successfully',
-                            rating: '4.9 (Rated)',
+                            title: AppL10n.pick(
+                              'Electrical Repair',
+                              'إصلاح كهرباء',
+                            ),
+                            price: AppL10n.egpAmount(250),
+                            craftsman: AppL10n.pick(
+                              'Craftsman: Mahmoud Ahmed',
+                              'الحرفي: محمود أحمد',
+                            ),
+                            date: AppL10n.pick(
+                              'Oct 5, 2026 • Completed Successfully',
+                              '5 أكتوبر 2026 • تم بنجاح',
+                            ),
+                            rating: AppL10n.pick('4.9 (Rated)', '4.9 (تم التقييم)'),
                           ),
-                          SizedBox(height: 14),
+                          const SizedBox(height: 14),
                           _HistoryCard(
-                            title: 'Plumbing Maintenance',
-                            price: '180 EGP',
-                            craftsman: 'Craftsman: Khaled Ali',
-                            date: 'Oct 2, 2026 • Completed Successfully',
-                            rating: '5.0 (Rated)',
+                            title: AppL10n.pick(
+                              'Plumbing Maintenance',
+                              'صيانة سباكة',
+                            ),
+                            price: AppL10n.egpAmount(180),
+                            craftsman: AppL10n.pick(
+                              'Craftsman: Khaled Ali',
+                              'الحرفي: خالد علي',
+                            ),
+                            date: AppL10n.pick(
+                              'Oct 2, 2026 • Completed Successfully',
+                              '2 أكتوبر 2026 • تم بنجاح',
+                            ),
+                            rating: AppL10n.pick('5.0 (Rated)', '5.0 (تم التقييم)'),
                           ),
-                          SizedBox(height: 14),
+                          const SizedBox(height: 14),
                           _HistoryCard(
-                            title: 'AC Filter Cleaning',
-                            price: '120 EGP',
-                            craftsman: 'Craftsman: Said Hassan',
-                            date: 'Sep 28, 2026 • Completed Successfully',
-                            rating: '4.0 (Rated)',
+                            title: AppL10n.pick(
+                              'AC Filter Cleaning',
+                              'تنظيف فلتر المكيف',
+                            ),
+                            price: AppL10n.egpAmount(120),
+                            craftsman: AppL10n.pick(
+                              'Craftsman: Said Hassan',
+                              'الحرفي: سيد حسن',
+                            ),
+                            date: AppL10n.pick(
+                              'Sep 28, 2026 • Completed Successfully',
+                              '28 سبتمبر 2026 • تم بنجاح',
+                            ),
+                            rating: AppL10n.pick('4.0 (Rated)', '4.0 (تم التقييم)'),
                           ),
                         ],
                       )
@@ -89,21 +121,43 @@ class _ProviderRequestsScreenState extends State<ProviderRequestsScreen> {
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
                         children: <Widget>[
                           _PendingReqCard(
-                            title: 'Electrical Repair',
-                            subtitle: 'El-Mahmoudeya • 250 EGP',
-                            quote:
-                                '"Power outlet is sparking when plugging microwave..."',
-                            timeAgo: 'Requested 15 mins ago',
+                            title: AppL10n.pick(
+                              'Electrical Repair',
+                              'إصلاح كهرباء',
+                            ),
+                            subtitle: AppL10n.pick(
+                              'El-Mahmoudeya • 250 EGP',
+                              'المحمودية • 250 ج.م',
+                            ),
+                            quote: AppL10n.pick(
+                              '"Power outlet is sparking when plugging microwave..."',
+                              '"مقبس الكهرباء يخرج شراراً عند توصيل الميكروويف..."',
+                            ),
+                            timeAgo: AppL10n.pick(
+                              'Requested 15 mins ago',
+                              'مطلوب منذ 15 دقيقة',
+                            ),
                             onViewDetails: () => Navigator.of(context)
                                 .pushNamed(AppRoutes.reviewRequest),
                           ),
                           const SizedBox(height: 14),
                           _PendingReqCard(
-                            title: 'Ceiling Fan Installation',
-                            subtitle: 'Damanhour • 150 EGP',
-                            quote:
-                                '"Need to install two new ceiling fans in living room."',
-                            timeAgo: 'Requested 1 hour ago',
+                            title: AppL10n.pick(
+                              'Ceiling Fan Installation',
+                              'تركيب مروحة سقف',
+                            ),
+                            subtitle: AppL10n.pick(
+                              'Damanhour • 150 EGP',
+                              'دمنهور • 150 ج.م',
+                            ),
+                            quote: AppL10n.pick(
+                              '"Need to install two new ceiling fans in living room."',
+                              '"أحتاج لتركيب مروحتي سقف جديدتين في غرفة المعيشة."',
+                            ),
+                            timeAgo: AppL10n.pick(
+                              'Requested 1 hour ago',
+                              'مطلوب منذ ساعة',
+                            ),
                             onViewDetails: () => Navigator.of(context)
                                 .pushNamed(AppRoutes.reviewRequest),
                           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -40,9 +41,9 @@ class _IdentityVerificationScreenState
               children: <Widget>[
                 const San3aBackButton(),
                 const SizedBox(height: 8),
-                const Text(
-                  'Identity Verification',
-                  style: TextStyle(
+                Text(
+                  AppL10n.tr('Identity Verification'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 27,
                     fontWeight: FontWeight.w800,
@@ -50,7 +51,10 @@ class _IdentityVerificationScreenState
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'For security, please upload your National\nID card to verify your account.',
+                  AppL10n.pick(
+                    'For security, please upload your National\nID card to verify your account.',
+                    'للأمان، يرجى رفع صورة بطاقة الرقم القومي\nللتحقق من حسابك.',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontSize: 14,
@@ -58,9 +62,12 @@ class _IdentityVerificationScreenState
                   ),
                 ),
                 const SizedBox(height: 22),
-                const Text(
-                  '1. Front of National ID',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick(
+                    '1. Front of National ID',
+                    '1. الوجه الأمامي للبطاقة',
+                  ),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
@@ -71,16 +78,22 @@ class _IdentityVerificationScreenState
                   uploaded: _frontUploaded,
                   highlight: true,
                   label: _frontUploaded
-                      ? 'Front ID uploaded'
-                      : 'Tap to upload front side',
+                      ? AppL10n.pick('Front ID uploaded', 'تم رفع الوجه الأمامي')
+                      : AppL10n.pick(
+                          'Tap to upload front side',
+                          'اضغط لرفع الوجه الأمامي',
+                        ),
                   icon: Icons.arrow_upward_rounded,
                   onTap: () =>
                       setState(() => _frontUploaded = !_frontUploaded),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  '2. Back of National ID',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick(
+                    '2. Back of National ID',
+                    '2. الوجه الخلفي للبطاقة',
+                  ),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
@@ -91,14 +104,17 @@ class _IdentityVerificationScreenState
                   uploaded: _backUploaded,
                   highlight: false,
                   label: _backUploaded
-                      ? 'Back ID uploaded'
-                      : 'Tap to upload back side',
+                      ? AppL10n.pick('Back ID uploaded', 'تم رفع الوجه الخلفي')
+                      : AppL10n.pick(
+                          'Tap to upload back side',
+                          'اضغط لرفع الوجه الخلفي',
+                        ),
                   icon: Icons.arrow_upward_rounded,
                   onTap: () => setState(() => _backUploaded = !_backUploaded),
                 ),
                 const SizedBox(height: 18),
-                const Text(
-                  '3. Personal Selfie',
+                Text(
+                  AppL10n.pick('3. Personal Selfie', '3. صورة سيلفي شخصية'),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14.5,
@@ -141,8 +157,14 @@ class _IdentityVerificationScreenState
                         const SizedBox(width: 14),
                         Text(
                           _selfieDone
-                              ? 'Face verification completed'
-                              : 'Take a clear selfie',
+                              ? AppL10n.pick(
+                                  'Face verification completed',
+                                  'تم التحقق من الوجه',
+                                )
+                              : AppL10n.pick(
+                                  'Take a clear selfie',
+                                  'التقط صورة سيلفي واضحة',
+                                ),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14.5,
@@ -166,7 +188,10 @@ class _IdentityVerificationScreenState
                   ),
                   child: Center(
                     child: Text(
-                      'Your data is securely encrypted and never shared.',
+                      AppL10n.pick(
+                        'Your data is securely encrypted and never shared.',
+                        'بياناتك مشفرة بأمان ولن تتم مشاركتها أبداً.',
+                      ),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
                         fontSize: 12.5,
@@ -192,9 +217,9 @@ class _IdentityVerificationScreenState
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Submit Documents',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.pick('Submit Documents', 'إرسال المستندات'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
                       ),

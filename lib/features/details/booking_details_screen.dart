@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
@@ -47,11 +48,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
       context: context,
       builder: (BuildContext ctx) => StatefulBuilder(
         builder: (BuildContext ctx, StateSetter setDialogState) => AlertDialog(
-          title: const Text('Rate completed service'),
+          title: Text(AppL10n.pick('Rate completed service', 'تقييم الخدمة المكتملة')),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text('How was your experience with ${_booking.provider ?? 'the technician'}?'),
+              Text(
+                AppL10n.pick(
+                  'How was your experience with ${_booking.provider ?? 'the technician'}?',
+                  'كيف كانت تجربتك مع ${_booking.provider ?? 'الفني'}؟',
+                ),
+              ),
               const SizedBox(height: AppSpacing.md),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -74,11 +80,11 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(AppL10n.pick('Cancel', 'إلغاء')),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, selectedStars),
-              child: const Text('Submit review'),
+              child: Text(AppL10n.pick('Submit review', 'إرسال التقييم')),
             ),
           ],
         ),
@@ -87,7 +93,13 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (stars == null || !mounted) return;
     setState(() => _booking = _booking.withRating(stars));
     BookingsController.instance.saveBooking(_booking);
-    showMessage(context, 'Thank you! Submitted $stars★ verified review.');
+    showMessage(
+      context,
+      AppL10n.pick(
+        'Thank you! Submitted $stars★ verified review.',
+        'شكراً لك! تم إرسال تقييمك ($stars★) الموثق.',
+      ),
+    );
   }
 
   @override
@@ -96,80 +108,92 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     if (_booking.report != null &&
         _booking.decision == QuoteDecision.pending) {
       action = AppButton(
-        label: 'View inspection report',
+        label: AppL10n.pick('View inspection report', 'عرض تقرير الفحص'),
         icon: Icons.assignment_outlined,
         onPressed: _openReport,
       );
     } else if (_booking.decision == QuoteDecision.approved &&
         _booking.userRating == null) {
       action = AppButton(
-        label: 'Complete & rate technician',
+        label: AppL10n.pick('Complete & rate technician', 'إنهاء وتقييم الفني'),
         icon: Icons.star_outline,
         onPressed: _rateBooking,
       );
     }
 
     return DetailsPage(
-      title: 'Booking details',
+      title: AppL10n.tr('Booking Details'),
       action: action,
       children: <Widget>[
         Text(
-          _booking.service.name,
+          AppL10n.tr(_booking.service.name),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        Text('Booking #${_booking.id}'),
+        Text(AppL10n.pick('Booking #${_booking.id}', 'طلب رقم #${_booking.id}')),
         const SizedBox(height: AppSpacing.md),
         Align(
-          alignment: Alignment.centerLeft,
-          child: StatusChip(_booking.status),
+          alignment: AlignmentDirectional.centerStart,
+          child: StatusChip(AppL10n.tr(_booking.status)),
         ),
         const SizedBox(height: AppSpacing.lg),
         DetailSection(
-          title: 'Request information',
+          title: AppL10n.pick('Request information', 'معلومات الطلب'),
           children: <Widget>[
             DetailLine(
-              label: 'Address',
-              value: _booking.address,
+              label: AppL10n.pick('Address', 'العنوان'),
+              value: AppL10n.tr(_booking.address),
               icon: Icons.location_on_outlined,
             ),
             DetailLine(
-              label: 'Schedule',
-              value: _booking.schedule,
+              label: AppL10n.pick('Schedule', 'الموعد'),
+              value: AppL10n.tr(_booking.schedule),
               icon: Icons.calendar_today_outlined,
             ),
             const Divider(),
             const SizedBox(height: AppSpacing.sm),
-            Text(_booking.description),
+            Text(AppL10n.tr(_booking.description)),
           ],
         ),
         DetailSection(
-          title: 'Assigned technician',
+          title: AppL10n.pick('Assigned technician', 'الفني المعيّن'),
           children: <Widget>[
             DetailLine(
-              label: 'Technician',
-              value: _booking.provider ?? 'Not assigned yet',
+              label: AppL10n.pick('Technician', 'الفني'),
+              value: _booking.provider != null
+                  ? AppL10n.tr(_booking.provider!)
+                  : AppL10n.pick('Not assigned yet', 'لم يتم التعيين بعد'),
               icon: Icons.person_outline,
             ),
-            const Text('Matched via SAN3A location-based dispatching.'),
+            Text(
+              AppL10n.pick(
+                'Matched via SAN3A location-based dispatching.',
+                'تمت المطابقة عبر نظام SAN3A لتوزيع الطلبات حسب الموقع.',
+              ),
+            ),
           ],
         ),
         DetailSection(
-          title: 'Pricing',
+          title: AppL10n.pick('Pricing', 'التسعير'),
           children: <Widget>[
             DetailLine(
-              label: 'Estimated cost',
-              value: _booking.service.estimate,
+              label: AppL10n.pick('Estimated cost', 'التكلفة التقديرية'),
+              value: AppL10n.tr(_booking.service.estimate),
             ),
             if (_booking.report != null)
               DetailLine(
-                label: 'Final quote',
-                value: '${_booking.report!.total} EGP',
+                label: AppL10n.pick('Final quote', 'عرض السعر النهائي'),
+                value: AppL10n.egpAmount(_booking.report!.total),
               )
             else
-              const Text('Inspection report is not available yet.'),
+              Text(
+                AppL10n.pick(
+                  'Inspection report is not available yet.',
+                  'تقرير الفحص غير متاح بعد.',
+                ),
+              ),
             if (_booking.userRating != null)
               DetailLine(
-                label: 'Your verified rating',
+                label: AppL10n.pick('Your verified rating', 'تقييمك الموثق'),
                 value: '${_booking.userRating} / 5 ★',
                 icon: Icons.verified_outlined,
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/category_visual_theme.dart';
@@ -66,7 +67,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
     final Widget content = Column(
       children: <Widget>[
         if (isThemed)
-          CategoryThemedHeader(theme: theme, title: 'Profile')
+          CategoryThemedHeader(theme: theme, title: AppL10n.tr('Profile'))
         else
           SafeArea(
             bottom: false,
@@ -75,11 +76,11 @@ class TechnicianDetailsScreen extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   const San3aBackButton(),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Profile',
+                      AppL10n.tr('Profile'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -117,7 +118,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
                     const San3aTechAvatar(size: 84),
                     const SizedBox(height: 14),
                     Text(
-                      technician.name,
+                      AppL10n.isAr && technician.name == 'Ahmed Hassan'
+                          ? 'أحمد حسن'
+                          : technician.name,
                       style: const TextStyle(
                         color: Color(0xFF0F2A23),
                         fontSize: 19,
@@ -126,7 +129,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${technician.profession} • 10 Yrs Exp',
+                      '${AppL10n.tr(technician.profession)} • ${AppL10n.yearsExp(10)}',
                       style: const TextStyle(
                         color: Color(0xFF64748B),
                         fontSize: 13.5,
@@ -143,7 +146,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${technician.rating.toStringAsFixed(1)} (${technician.reviewCount} Reviews)',
+                          '${technician.rating.toStringAsFixed(1)} ${AppL10n.reviewsCount(technician.reviewCount)}',
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 14.5,
@@ -172,9 +175,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text(
-                          'Chat',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.tr('Chat'),
+                          style: const TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -196,9 +199,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text(
-                          'Call',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.tr('Call'),
+                          style: const TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -210,7 +213,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                'About',
+                AppL10n.tr('About'),
                 style: TextStyle(
                   color: headingColor,
                   fontSize: 18,
@@ -219,7 +222,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                technician.bio,
+                AppL10n.isAr
+                    ? 'متخصصون في شبكات الكهرباء المنزلية، الصيانة وإصلاح الأجهزة.'
+                    : technician.bio,
                 style: TextStyle(
                   color: bodyTextColor,
                   fontSize: 14,
@@ -228,7 +233,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                'Portfolio',
+                AppL10n.tr('Portfolio'),
                 style: TextStyle(
                   color: headingColor,
                   fontSize: 18,
@@ -241,7 +246,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
                   return Expanded(
                     child: Container(
                       height: 92,
-                      margin: EdgeInsets.only(right: i < 2 ? 12 : 0),
+                      margin: EdgeInsetsDirectional.only(end: i < 2 ? 12 : 0),
                       decoration: BoxDecoration(
                         color: AppColors.primary,
                         borderRadius: BorderRadius.circular(16),
@@ -255,7 +260,7 @@ class TechnicianDetailsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   Text(
-                    'Reviews',
+                    AppL10n.tr('Reviews'),
                     style: TextStyle(
                       color: headingColor,
                       fontSize: 18,
@@ -268,9 +273,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
                         AppRoutes.reviews,
                         arguments: technician,
                       ),
-                      child: const Text(
-                        'View All',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.pick('View All', 'عرض الكل'),
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
@@ -291,10 +296,10 @@ class TechnicianDetailsScreen extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: <Widget>[
-                      San3aTechAvatar(size: 42),
-                      SizedBox(width: 12),
+                      const San3aTechAvatar(size: 42),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,14 +308,14 @@ class TechnicianDetailsScreen extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: <Widget>[
                                 Text(
-                                  'Karim Saeed',
-                                  style: TextStyle(
+                                  AppL10n.pick('Karim Saeed', 'كريم سعيد'),
+                                  style: const TextStyle(
                                     color: Color(0xFF0F2A23),
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                                Row(
+                                const Row(
                                   children: <Widget>[
                                     Icon(
                                       Icons.star_rounded,
@@ -330,10 +335,10 @@ class TechnicianDetailsScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              'Excellent work and very punctual.',
-                              style: TextStyle(
+                              AppL10n.tr('Excellent work and very punctual.'),
+                              style: const TextStyle(
                                 color: Color(0xFF64748B),
                                 fontSize: 13,
                               ),
@@ -369,7 +374,9 @@ class TechnicianDetailsScreen extends StatelessWidget {
                 ),
               ),
               child: Text(
-                isThemed ? 'Book $firstName' : 'Book Now',
+                isThemed
+                    ? AppL10n.pick('Book $firstName', 'احجز $firstName')
+                    : AppL10n.tr('Book Now'),
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,

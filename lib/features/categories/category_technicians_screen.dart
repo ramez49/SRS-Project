@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/category_visual_theme.dart';
@@ -140,7 +141,10 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
       backgroundColor: theme.bodyColor,
       body: Column(
         children: <Widget>[
-          CategoryThemedHeader(theme: theme, title: theme.pluralTitle),
+          CategoryThemedHeader(
+            theme: theme,
+            title: AppL10n.tr(theme.pluralTitle),
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
@@ -150,7 +154,10 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
                   onChanged: (_) => setState(() {}),
                   style: const TextStyle(color: Color(0xFF0F2A23)),
                   decoration: InputDecoration(
-                    hintText: 'Search by name or location...',
+                    hintText: AppL10n.pick(
+                      'Search by name or location...',
+                      'ابحث بالاسم أو الموقع...',
+                    ),
                     hintStyle: const TextStyle(
                       color: Color(0xFF94A3B8),
                       fontSize: 14,
@@ -194,7 +201,7 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  t.name,
+                                  AppL10n.tr(t.name),
                                   style: const TextStyle(
                                     color: Color(0xFF0F2A23),
                                     fontSize: 16,
@@ -203,7 +210,9 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${theme.singularTitle} • ${entry.distanceKm.toStringAsFixed(1)} km away',
+                                  AppL10n.isAr
+                                      ? '${AppL10n.tr(theme.singularTitle)} • يبعد ${entry.distanceKm.toStringAsFixed(1)} كم'
+                                      : '${theme.singularTitle} • ${entry.distanceKm.toStringAsFixed(1)} km away',
                                   style: const TextStyle(
                                     color: Color(0xFF64748B),
                                     fontSize: 13,
@@ -228,7 +237,7 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      '(${t.reviewCount} Reviews)',
+                                      AppL10n.reviewsCount(t.reviewCount),
                                       style: const TextStyle(
                                         color: Color(0xFF94A3B8),
                                         fontSize: 12.5,
@@ -260,8 +269,8 @@ class _CategoryTechniciansScreenState extends State<CategoryTechniciansScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
-                            child: const Text(
-                              'Profile',
+                            child: Text(
+                              AppL10n.tr('Profile'),
                               style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,

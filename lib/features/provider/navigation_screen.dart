@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -58,16 +59,22 @@ class NavigationScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,
                                 children: <Widget>[
-                                  const Text(
-                                    'Turn right in 200m',
-                                    style: TextStyle(
+                                  Text(
+                                    AppL10n.pick(
+                                      'Turn right in 200m',
+                                      'اتجه يميناً بعد 200 متر',
+                                    ),
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                   Text(
-                                    'El-Mahmoudeya Main Road',
+                                    AppL10n.pick(
+                                      'El-Mahmoudeya Main Road',
+                                      'طريق المحمودية الرئيسي',
+                                    ),
                                     style: TextStyle(
                                       color:
                                           Colors.white.withValues(alpha: 0.72),
@@ -122,20 +129,20 @@ class NavigationScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const Text.rich(
+                            Text.rich(
                               TextSpan(
                                 children: <InlineSpan>[
                                   TextSpan(
-                                    text: '10 min ',
-                                    style: TextStyle(
+                                    text: AppL10n.pick('10 min ', '10 دقائق '),
+                                    style: const TextStyle(
                                       color: AppColors.primary,
                                       fontSize: 26,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                   TextSpan(
-                                    text: '2.5 km',
-                                    style: TextStyle(
+                                    text: AppL10n.pick('2.5 km', '2.5 كم'),
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
@@ -145,7 +152,10 @@ class NavigationScreen extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              'Arrival at 10:45 AM',
+                              AppL10n.pick(
+                                'Arrival at 10:45 AM',
+                                'الوصول الساعة 10:45 صباحاً',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 13,
@@ -202,16 +212,16 @@ class NavigationScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  const Text.rich(
+                  Text.rich(
                     TextSpan(
-                      style: TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14),
                       children: <InlineSpan>[
                         TextSpan(
-                          text: 'Heading to: ',
-                          style: TextStyle(color: Colors.white70),
+                          text: AppL10n.pick('Heading to: ', 'متجه إلى: '),
+                          style: const TextStyle(color: Colors.white70),
                         ),
                         TextSpan(
-                          text: 'Youssef Mahmoud',
+                          text: AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
@@ -235,8 +245,8 @@ class NavigationScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text(
-                        'Arrived at Location',
+                      child: Text(
+                        AppL10n.pick('Arrived at Location', 'تم الوصول للموقع'),
                         style: TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,

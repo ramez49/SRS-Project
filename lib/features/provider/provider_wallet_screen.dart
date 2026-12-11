@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 
@@ -25,10 +26,10 @@ class ProviderWalletScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
             children: <Widget>[
-              const Center(
+              Center(
                 child: Text(
-                  'My Wallet',
-                  style: TextStyle(
+                  AppL10n.pick('My Wallet', 'محفظتي'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,
                     fontWeight: FontWeight.w800,
@@ -48,18 +49,18 @@ class ProviderWalletScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'Total Balance',
+                      AppL10n.pick('Total Balance', 'إجمالي الرصيد'),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.72),
                         fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Row(
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
                       textBaseline: TextBaseline.alphabetic,
                       children: <Widget>[
-                        Text(
+                        const Text(
                           '2,450',
                           style: TextStyle(
                             color: AppColors.primary,
@@ -67,10 +68,10 @@ class ProviderWalletScreen extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        SizedBox(width: 10),
+                        const SizedBox(width: 10),
                         Text(
-                          'EGP',
-                          style: TextStyle(
+                          AppL10n.pick('EGP', 'ج.م'),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 19,
                             fontWeight: FontWeight.w800,
@@ -82,8 +83,8 @@ class ProviderWalletScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Recent Transactions',
+              Text(
+                AppL10n.tr('Recent Transactions'),
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -120,7 +121,7 @@ class ProviderWalletScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                t.key,
+                                AppL10n.tr(t.key),
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14.5,
@@ -129,7 +130,10 @@ class ProviderWalletScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Today, 02:30 PM • Cash',
+                                AppL10n.pick(
+                                  'Today, 02:30 PM • Cash',
+                                  'اليوم، 02:30 مساءً • نقداً',
+                                ),
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.65),
                                   fontSize: 12.5,
@@ -139,7 +143,7 @@ class ProviderWalletScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          t.value,
+                          AppL10n.tr(t.value),
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 15,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/validators.dart';
@@ -66,9 +67,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     ),
                   ),
                   const SizedBox(height: 30),
-                  const Text(
-                    'Forgot Password?',
-                    style: TextStyle(
+                  Text(
+                    AppL10n.tr('Forgot Password?'),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 27,
                       fontWeight: FontWeight.w800,
@@ -76,7 +77,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    "Don't worry! It happens. Please enter the\nemail or phone number linked to your account.",
+                    AppL10n.pick(
+                      "Don't worry! It happens. Please enter the\nemail or phone number linked to your account.",
+                      'لا تقلق! يحدث ذلك أحياناً. أدخل البريد الإلكتروني\nأو رقم الهاتف المرتبط بحسابك.',
+                    ),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.85),
                       fontSize: 14.5,
@@ -84,9 +88,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  const Text(
-                    'Email or Phone Number',
-                    style: TextStyle(
+                  Text(
+                    AppL10n.pick(
+                      'Email or Phone Number',
+                      'البريد الإلكتروني أو رقم الهاتف',
+                    ),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -102,7 +109,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       fontSize: 15,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'Enter your email or phone',
+                      hintText: AppL10n.pick(
+                        'Enter your email or phone',
+                        'أدخل بريدك الإلكتروني أو رقم هاتفك',
+                      ),
                       hintStyle: const TextStyle(color: Color(0xFF9CA3AF)),
                       filled: true,
                       fillColor: Colors.white,
@@ -131,9 +141,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text(
-                        'Send OTP',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.pick('Send OTP', 'إرسال رمز التحقق'),
+                        style: const TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -146,7 +156,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Text(
-                          'Remember password? ',
+                          AppL10n.pick('Remember password? ', 'تذكرت كلمة المرور؟ '),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 14,
@@ -154,8 +164,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ),
                         GestureDetector(
                           onTap: () => Navigator.of(context).pop(),
-                          child: const Text(
-                            'Log In',
+                          child: Text(
+                            AppL10n.tr('Log In'),
                             style: TextStyle(
                               color: AppColors.primary,
                               fontSize: 14.5,

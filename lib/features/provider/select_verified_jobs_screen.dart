@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -49,11 +50,14 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Select from Verified Jobs',
+                        AppL10n.pick(
+                          'Select from Verified Jobs',
+                          'اختر من الأعمال الموثقة',
+                        ),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -83,16 +87,22 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const Text(
-                              'Verified App Work Only',
-                              style: TextStyle(
+                            Text(
+                              AppL10n.pick(
+                                'Verified App Work Only',
+                                'أعمال موثقة عبر التطبيق فقط',
+                              ),
+                              style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                             Text(
-                              'Select photos from your completed HIRAFY jobs to display.',
+                              AppL10n.pick(
+                                'Select photos from your completed HIRAFY jobs to display.',
+                                'اختر صوراً من أعمالك المكتملة لعرضها.',
+                              ),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.72),
                                 fontSize: 12,
@@ -149,7 +159,7 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      j.title,
+                                      AppL10n.tr(j.title),
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 15.5,
@@ -158,7 +168,7 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      j.subtitle,
+                                      AppL10n.tr(j.subtitle),
                                       style: TextStyle(
                                         color:
                                             Colors.white.withValues(alpha: 0.7),
@@ -206,7 +216,10 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                     onPressed: () {
                       showMessage(
                         context,
-                        '${_selected.length} verified job photo(s) added to profile',
+                        AppL10n.pick(
+                          '${_selected.length} verified job photo(s) added to profile',
+                          'تمت إضافة ${_selected.length} صورة من الأعمال الموثقة إلى ملفك',
+                        ),
                       );
                       Navigator.of(context).pop();
                     },
@@ -218,8 +231,11 @@ class _SelectVerifiedJobsScreenState extends State<SelectVerifiedJobsScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Add Selected to Profile',
+                    child: Text(
+                      AppL10n.pick(
+                        'Add Selected to Profile',
+                        'إضافة المحدد للملف الشخصي',
+                      ),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w800,

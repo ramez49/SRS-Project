@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -38,12 +39,12 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
               return Column(
                 children: <Widget>[
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(20, 12, 20, 18),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 18),
                     child: Center(
                       child: Text(
-                        'My Orders',
-                        style: TextStyle(
+                        AppL10n.tr('My Orders'),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
@@ -57,7 +58,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       children: <Widget>[
                         Expanded(
                           child: _TabPill(
-                            label: 'Upcoming',
+                            label: AppL10n.tr('Upcoming'),
                             active: !_showCompleted,
                             onTap: () =>
                                 setState(() => _showCompleted = false),
@@ -66,7 +67,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                         const SizedBox(width: 14),
                         Expanded(
                           child: _TabPill(
-                            label: 'Completed',
+                            label: AppL10n.tr('Completed'),
                             active: _showCompleted,
                             onTap: () => setState(() => _showCompleted = true),
                           ),
@@ -139,7 +140,7 @@ class _UpcomingList extends StatelessWidget {
     if (items.isEmpty) {
       return Center(
         child: Text(
-          'No upcoming orders',
+          AppL10n.pick('No upcoming orders', 'لا توجد طلبات قادمة'),
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.78),
             fontSize: 15,
@@ -172,7 +173,11 @@ class _UpcomingList extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            b.provider ?? 'Ahmed Hassan',
+                            AppL10n.isAr &&
+                                    (b.provider ?? 'Ahmed Hassan') ==
+                                        'Ahmed Hassan'
+                                ? 'أحمد حسن'
+                                : (b.provider ?? 'Ahmed Hassan'),
                             style: const TextStyle(
                               color: Color(0xFF0F2A23),
                               fontSize: 16,
@@ -181,7 +186,7 @@ class _UpcomingList extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${b.service.name} • ${b.schedule}',
+                            '${AppL10n.tr(b.service.name)} • ${AppL10n.tr(b.schedule)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -203,7 +208,7 @@ class _UpcomingList extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        b.status,
+                        AppL10n.tr(b.status),
                         style: const TextStyle(
                           color: Color(0xFFB45309),
                           fontSize: 12.5,
@@ -223,13 +228,13 @@ class _UpcomingList extends StatelessWidget {
                 borderRadius: const BorderRadius.vertical(
                   bottom: Radius.circular(20),
                 ),
-                child: const SizedBox(
+                child: SizedBox(
                   width: double.infinity,
                   height: 46,
                   child: Center(
                     child: Text(
-                      'View Details',
-                      style: TextStyle(
+                      AppL10n.tr('View Details'),
+                      style: const TextStyle(
                         color: Color(0xFF0284C7),
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
@@ -319,7 +324,7 @@ class _CompletedList extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              item.name,
+                              AppL10n.tr(item.name),
                               style: const TextStyle(
                                 color: Color(0xFF0F2A23),
                                 fontSize: 16,
@@ -328,7 +333,7 @@ class _CompletedList extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              item.role,
+                              AppL10n.tr(item.role),
                               style: const TextStyle(
                                 color: Color(0xFF64748B),
                                 fontSize: 13.5,
@@ -346,9 +351,9 @@ class _CompletedList extends StatelessWidget {
                           color: const Color(0xFFDCFCE7),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Text(
-                          'Completed',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.tr('Completed'),
+                          style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,

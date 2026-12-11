@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 import '../../core/widgets/san3a_tech_avatar.dart';
@@ -69,18 +70,18 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
                         color: AppColors.emeraldCard,
                         borderRadius: BorderRadius.circular(18),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          Icon(
+                          const Icon(
                             Icons.lock_rounded,
                             color: Color(0xFFFACC15),
                             size: 14,
                           ),
-                          SizedBox(width: 6),
+                          const SizedBox(width: 6),
                           Text(
-                            'Secure Call',
-                            style: TextStyle(
+                            AppL10n.pick('Secure Call', 'مكالمة آمنة'),
+                            style: const TextStyle(
                               color: AppColors.primary,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
@@ -98,7 +99,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
               const Spacer(),
               if (!widget.isProviderMode) ...<Widget>[
                 Text(
-                  widget.calleeName,
+                  AppL10n.tr(widget.calleeName),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 27,
@@ -107,7 +108,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Calling...',
+                  AppL10n.tr('Calling...'),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.65),
                     fontSize: 15,
@@ -154,7 +155,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
               if (widget.isProviderMode) ...<Widget>[
                 const SizedBox(height: 24),
                 Text(
-                  widget.calleeName,
+                  AppL10n.tr(widget.calleeName),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 26,
@@ -236,20 +237,20 @@ class _VoiceCallScreenState extends State<VoiceCallScreen> {
                     children: <Widget>[
                       _LabeledCallBtn(
                         icon: _muted ? Icons.mic_off_rounded : Icons.mic_rounded,
-                        label: 'Mute',
+                        label: AppL10n.tr('Mute'),
                         color: const Color(0xFF334155),
                         onTap: () => setState(() => _muted = !_muted),
                       ),
                       _LabeledCallBtn(
                         icon: Icons.call_end_rounded,
-                        label: 'End Call',
+                        label: AppL10n.tr('End Call'),
                         color: const Color(0xFFEF4444),
                         iconColor: Colors.white,
                         onTap: () => Navigator.of(context).pop(),
                       ),
                       _LabeledCallBtn(
                         icon: Icons.volume_up_rounded,
-                        label: 'Speaker',
+                        label: AppL10n.tr('Speaker'),
                         color: const Color(0xFF334155),
                         onTap: () => setState(() => _speaker = !_speaker),
                       ),

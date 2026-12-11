@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 import '../../data/models/technician.dart';
@@ -62,11 +63,11 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Reviews',
+                        AppL10n.tr('Reviews'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -102,7 +103,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Based on $count reviews',
+                AppL10n.pick('Based on $count reviews', 'بناءً على $count تقييمًا'),
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.82),
                   fontSize: 13.5,
@@ -114,7 +115,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                 child: Row(
                   children: <Widget>[
                     _FilterChipBtn(
-                      label: 'All',
+                      label: AppL10n.pick('All', 'الكل'),
                       selected: _starFilter == null,
                       onTap: () => setState(() => _starFilter = null),
                     ),
@@ -169,7 +170,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      r.name,
+                                      AppL10n.tr(r.name),
                                       style: const TextStyle(
                                         color: Color(0xFF0F2A23),
                                         fontSize: 15,
@@ -177,7 +178,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                                       ),
                                     ),
                                     Text(
-                                      r.date,
+                                      AppL10n.tr(r.date),
                                       style: const TextStyle(
                                         color: Color(0xFF94A3B8),
                                         fontSize: 12,
@@ -212,7 +213,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            r.comment,
+                            AppL10n.tr(r.comment),
                             style: const TextStyle(
                               color: Color(0xFF475569),
                               fontSize: 13.5,

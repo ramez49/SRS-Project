@@ -6,6 +6,7 @@ import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/repositories/home_repository.dart';
 import 'data/repositories/notifications_repository.dart';
+import 'state/account_controller.dart';
 import 'state/theme_controller.dart';
 
 class San3aApp extends StatelessWidget {
@@ -23,16 +24,28 @@ class San3aApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeController themeController = ThemeController.instance;
+    final AccountController accountController = AccountController.instance;
 
     return ListenableBuilder(
-      listenable: themeController,
+      listenable: Listenable.merge(<Listenable>[
+        themeController,
+        accountController,
+      ]),
       builder: (BuildContext context, _) {
+        final bool isAr = accountController.locale.languageCode == 'ar';
         return MaterialApp(
           title: AppStrings.appName,
           debugShowCheckedModeBanner: false,
+          locale: accountController.locale,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: themeController.themeMode,
+          builder: (BuildContext context, Widget? child) {
+            return Directionality(
+              textDirection: isAr ? TextDirection.rtl : TextDirection.ltr,
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           initialRoute: initialRoute,
           onGenerateRoute: (RouteSettings settings) => AppRouter.onGenerateRoute(
             settings,

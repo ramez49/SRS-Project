@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -33,11 +34,11 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
               child: Row(
                 children: <Widget>[
                   const San3aBackButton(),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Work Area',
+                      AppL10n.tr('Work Area'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -74,9 +75,9 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
                     ],
                   ),
                 ),
-                Positioned(
+                PositionedDirectional(
                   top: 20,
-                  right: 18,
+                  end: 18,
                   child: Container(
                     width: 42,
                     height: 42,
@@ -122,9 +123,9 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Center Location',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Center Location', 'الموقع المركزي'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -132,7 +133,7 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'El-Mahmoudeya, Beheira',
+                  AppL10n.tr('El-Mahmoudeya, Beheira'),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 14,
@@ -147,9 +148,14 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
                       fontWeight: FontWeight.w700,
                     ),
                     children: <InlineSpan>[
-                      const TextSpan(text: 'Coverage Radius: '),
                       TextSpan(
-                        text: '${_radiusKm.round()} km',
+                        text: AppL10n.pick('Coverage Radius: ', 'نطاق التغطية: '),
+                      ),
+                      TextSpan(
+                        text: AppL10n.pick(
+                          '${_radiusKm.round()} km',
+                          '${_radiusKm.round()} كم',
+                        ),
                         style: const TextStyle(color: AppColors.primary),
                       ),
                     ],
@@ -186,9 +192,9 @@ class _WorkAreaScreenState extends State<WorkAreaScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Confirm Area',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.pick('Confirm Area', 'تأكيد النطاق'),
+                      style: const TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w800,
                       ),

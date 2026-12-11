@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -48,35 +49,35 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          'Fares Ayman',
-                          style: TextStyle(
+                          AppL10n.pick('Fares Ayman', 'فارس أيمن'),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        SizedBox(height: 3),
+                        const SizedBox(height: 3),
                         Row(
                           children: <Widget>[
                             Text(
-                              'Electrician • ',
-                              style: TextStyle(
+                              '${AppL10n.tr('Electrician')} • ',
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13,
                               ),
                             ),
-                            Icon(
+                            const Icon(
                               Icons.star_rounded,
                               color: AppColors.star,
                               size: 16,
                             ),
-                            SizedBox(width: 2),
-                            Text(
+                            const SizedBox(width: 2),
+                            const Text(
                               '4.9',
                               style: TextStyle(
                                 color: Colors.white70,
@@ -92,8 +93,9 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
                       GestureDetector(
-                        onTap: () => Navigator.of(context)
-                            .pushNamed(AppRoutes.settings),
+                        onTap: () => AccountController.instance.setLocale(
+                          isAr ? const Locale('en') : const Locale('ar'),
+                        ),
                         child: Container(
                           height: 34,
                           padding: const EdgeInsets.all(3),
@@ -145,7 +147,9 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                                   ),
                                 ),
                               Text(
-                                _isOnline ? 'Online' : 'Offline',
+                                _isOnline
+                                    ? AppL10n.tr('Online')
+                                    : AppL10n.tr('Offline'),
                                 style: TextStyle(
                                   color: _isOnline
                                       ? AppColors.primary
@@ -186,15 +190,15 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            "Today's Earnings",
+                            AppL10n.tr("Today's Earnings"),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.72),
                               fontSize: 13,
                             ),
                           ),
                           const SizedBox(height: 10),
-                          const Text(
-                            '450 EGP',
+                          Text(
+                            AppL10n.egpAmount(450),
                             style: TextStyle(
                               color: AppColors.primary,
                               fontSize: 25,
@@ -218,7 +222,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            'Completed Jobs',
+                            AppL10n.tr('Completed Jobs'),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.72),
                               fontSize: 13,
@@ -269,10 +273,10 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         size: 18,
                       ),
                       const SizedBox(width: 8),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'El-Mahmoudeya',
-                          style: TextStyle(
+                          AppL10n.pick('El-Mahmoudeya', 'المحمودية'),
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14.5,
                             fontWeight: FontWeight.w700,
@@ -280,15 +284,20 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         ),
                       ),
                       Text(
-                        'Coverage: ${_coverageKm}km',
+                        AppL10n.pick(
+                          'Coverage: ${_coverageKm}km',
+                          'النطاق: $_coverageKm كم',
+                        ),
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.7),
                           fontSize: 12.5,
                         ),
                       ),
                       const SizedBox(width: 6),
-                      const Icon(
-                        Icons.chevron_right_rounded,
+                      Icon(
+                        AppL10n.isAr
+                            ? Icons.chevron_left_rounded
+                            : Icons.chevron_right_rounded,
                         color: AppColors.primary,
                       ),
                     ],
@@ -299,9 +308,9 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  const Text(
-                    'New Request',
-                    style: TextStyle(
+                  Text(
+                    AppL10n.pick('New Request', 'طلب جديد'),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
@@ -310,8 +319,8 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                   GestureDetector(
                     onTap: () => Navigator.of(context)
                         .pushNamed(AppRoutes.allRequests),
-                    child: const Text(
-                      'View All',
+                    child: Text(
+                      AppL10n.pick('View All', 'عرض الكل'),
                       style: TextStyle(
                         color: AppColors.primary,
                         fontSize: 13.5,
@@ -340,9 +349,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         size: 46,
                       ),
                       const SizedBox(height: 14),
-                      const Text(
-                        'You are currently offline',
-                        style: TextStyle(
+                      Text(
+                        AppL10n.pick(
+                          'You are currently offline',
+                          'أنت غير متصل حالياً',
+                        ),
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,
@@ -350,7 +362,10 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Switch to "Online" to start receiving\nnew job requests in your area.',
+                        AppL10n.pick(
+                          'Switch to "Online" to start receiving\nnew job requests in your area.',
+                          'حوّل حالتك إلى "متصل" لبدء استقبال\nطلبات العمل الجديدة في منطقتك.',
+                        ),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.68),
@@ -393,16 +408,22 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  const Text(
-                                    'Youssef Mahmoud',
-                                    style: TextStyle(
+                                  Text(
+                                    AppL10n.pick(
+                                      'Youssef Mahmoud',
+                                      'يوسف محمود',
+                                    ),
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                   Text(
-                                    'El-Mahmoudeya (2 km away)',
+                                    AppL10n.pick(
+                                      'El-Mahmoudeya (2 km away)',
+                                      'المحمودية (يبعد 2 كم)',
+                                    ),
                                     style: TextStyle(
                                       color: Colors.white.withValues(alpha: 0.7),
                                       fontSize: 12.5,
@@ -421,8 +442,11 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                             color: const Color(0xFF0B4230),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Text(
-                            '"Power outlet is sparking, need urgent fix."',
+                          child: Text(
+                            AppL10n.pick(
+                              '"Power outlet is sparking, need urgent fix."',
+                              '"مقبس الكهرباء يخرج شراراً، أحتاج إلى إصلاح عاجل."',
+                            ),
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 13,
@@ -446,9 +470,11 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                   ),
-                                  child: const Text(
-                                    'Decline',
-                                    style: TextStyle(fontWeight: FontWeight.w700),
+                                  child: Text(
+                                    AppL10n.tr('Decline'),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -468,9 +494,11 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                   ),
-                                  child: const Text(
-                                    'Accept',
-                                    style: TextStyle(fontWeight: FontWeight.w800),
+                                  child: Text(
+                                    AppL10n.tr('Accept'),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -482,9 +510,9 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                   ),
                 ),
               const SizedBox(height: 22),
-              const Text(
-                "Today's Schedule",
-                style: TextStyle(
+              Text(
+                AppL10n.pick("Today's Schedule", 'جدول اليوم'),
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -503,21 +531,24 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                   ),
                   child: Row(
                     children: <Widget>[
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              'Ahmed Hassan',
-                              style: TextStyle(
+                              AppL10n.pick('Ahmed Hassan', 'أحمد حسن'),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              'Electrical Wiring Setup',
+                              AppL10n.pick(
+                                'Electrical Wiring Setup',
+                                'تأسيس توصيلات كهربائية',
+                              ),
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 13.5,

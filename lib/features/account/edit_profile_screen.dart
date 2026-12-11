@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -52,7 +53,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         email: _email.text.trim(),
       ),
     );
-    showMessage(context, 'Changes saved successfully');
+    showMessage(
+      context,
+      AppL10n.pick('Changes saved successfully', 'تم حفظ التغييرات بنجاح'),
+    );
     Navigator.of(context).pop();
   }
 
@@ -69,11 +73,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Personal Information',
+                        AppL10n.tr('Personal Information'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -101,8 +105,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                         ),
                       ),
-                      Positioned(
-                        right: 0,
+                      PositionedDirectional(
+                        end: 0,
                         bottom: 0,
                         child: Container(
                           width: 28,
@@ -122,11 +126,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 28),
-                const _InfoLabel('Full Name'),
+                _InfoLabel(AppL10n.tr('Full Name')),
                 const SizedBox(height: 8),
-                _InfoField(controller: _name, hint: 'Enter your full name'),
+                _InfoField(
+                  controller: _name,
+                  hint: AppL10n.tr('Enter your full name'),
+                ),
                 const SizedBox(height: 18),
-                const _InfoLabel('Phone Number'),
+                _InfoLabel(AppL10n.tr('Phone Number')),
                 const SizedBox(height: 8),
                 _InfoField(
                   controller: _phone,
@@ -134,11 +141,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   keyboardType: TextInputType.phone,
                 ),
                 const SizedBox(height: 18),
-                const _InfoLabel('Email Address'),
+                _InfoLabel(AppL10n.pick('Email Address', 'البريد الإلكتروني')),
                 const SizedBox(height: 8),
                 _InfoField(
                   controller: _email,
-                  hint: 'Enter your email',
+                  hint: AppL10n.tr('Enter your email'),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const Spacer(),
@@ -155,8 +162,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Save Changes',
+                    child: Text(
+                      AppL10n.tr('Save Changes'),
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -44,11 +45,11 @@ class ActiveJobScreen extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     const San3aBackButton(),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Active Job',
+                        AppL10n.tr('Active Job'),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -65,17 +66,17 @@ class ActiveJobScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AppColors.primary),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 4,
                             backgroundColor: AppColors.primary,
                           ),
-                          SizedBox(width: 6),
+                          const SizedBox(width: 6),
                           Text(
-                            'Accepted',
-                            style: TextStyle(
+                            AppL10n.pick('Accepted', 'مقبول'),
+                            style: const TextStyle(
                               color: AppColors.primary,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -98,9 +99,9 @@ class ActiveJobScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.primary),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: <Widget>[
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 22,
                             backgroundColor: Color(0xFF073123),
                             child: Text(
@@ -111,21 +112,24 @@ class ActiveJobScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(width: 14),
+                          const SizedBox(width: 14),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                'Youssef Mahmoud',
-                                style: TextStyle(
+                                AppL10n.pick('Youssef Mahmoud', 'يوسف محمود'),
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
-                              SizedBox(height: 4),
+                              const SizedBox(height: 4),
                               Text(
-                                '★ 4.8 (Client Rating)',
+                                AppL10n.pick(
+                                  '★ 4.8 (Client Rating)',
+                                  '★ 4.8 (تقييم العميل)',
+                                ),
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 13,
@@ -151,15 +155,15 @@ class ActiveJobScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  'Agreed Price',
+                                  AppL10n.pick('Agreed Price', 'السعر المتفق عليه'),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: 12.5,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  '250 EGP',
+                                Text(
+                                  AppL10n.egpAmount(250),
                                   style: TextStyle(
                                     color: AppColors.primary,
                                     fontSize: 22,
@@ -184,15 +188,15 @@ class ActiveJobScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 Text(
-                                  'Payment Method',
+                                  AppL10n.pick('Payment Method', 'طريقة الدفع'),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: 12.5,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                const Text(
-                                  'Cash',
+                                Text(
+                                  AppL10n.pick('Cash', 'نقداً'),
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 20,
@@ -206,9 +210,9 @@ class ActiveJobScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Problem Description',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.tr('Problem Description'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -221,8 +225,11 @@ class ActiveJobScreen extends StatelessWidget {
                         color: AppColors.emeraldCard,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Text(
-                        '"The main power outlet in the kitchen is sparking when I plug in the microwave. I need it fixed urgently."',
+                      child: Text(
+                        AppL10n.pick(
+                          '"The main power outlet in the kitchen is sparking when I plug in the microwave. I need it fixed urgently."',
+                          '"مقبس الكهرباء الرئيسي في المطبخ يخرج شراراً عند توصيل الميكروويف. أحتاج إلى إصلاحه بشكل عاجل."',
+                        ),
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
@@ -242,7 +249,7 @@ class ActiveJobScreen extends StatelessWidget {
                                 Icons.chat_bubble_rounded,
                                 size: 18,
                               ),
-                              label: const Text('Open Chat'),
+                              label: Text(AppL10n.pick('Open Chat', 'فتح المحادثة')),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.declineNavy,
                                 foregroundColor: Colors.white,
@@ -265,9 +272,9 @@ class ActiveJobScreen extends StatelessWidget {
                                 size: 18,
                                 color: AppColors.primary,
                               ),
-                              label: const Text(
-                                'Call Youssef',
-                                style: TextStyle(
+                              label: Text(
+                                AppL10n.pick('Call Youssef', 'اتصال بيوسف'),
+                                style: const TextStyle(
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -285,8 +292,8 @@ class ActiveJobScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Client Location',
+                    Text(
+                      AppL10n.pick('Client Location', 'موقع العميل'),
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -323,9 +330,9 @@ class ActiveJobScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                const Text(
-                                  'El-Mahmoudeya, Beheira',
-                                  style: TextStyle(
+                                Text(
+                                  AppL10n.tr('El-Mahmoudeya, Beheira'),
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w700,
@@ -333,7 +340,10 @@ class ActiveJobScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Approx. 10 mins drive (2.5 km)',
+                                  AppL10n.pick(
+                                    'Approx. 10 mins drive (2.5 km)',
+                                    'حوالي 10 دقائق بالسيارة (2.5 كم)',
+                                  ),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.68),
                                     fontSize: 12.5,
@@ -365,8 +375,8 @@ class ActiveJobScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Start Navigation',
+                    child: Text(
+                      AppL10n.pick('Start Navigation', 'بدء الملاحة'),
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,

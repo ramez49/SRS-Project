@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -63,9 +64,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                   ],
                 ),
                 const SizedBox(height: 28),
-                const Text(
-                  'Join SAN3A',
-                  style: TextStyle(
+                Text(
+                  AppL10n.pick('Join SAN3A', 'انضم إلى SAN3A'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -73,7 +74,10 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'How would you like to use the app?',
+                  AppL10n.pick(
+                    'How would you like to use the app?',
+                    'كيف تود استخدام التطبيق؟',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
                     fontSize: 14.5,
@@ -81,18 +85,25 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                 ),
                 const SizedBox(height: 30),
                 _RoleCard(
-                  title: 'I am a Customer',
-                  subtitle:
-                      "I'm looking for skilled craftsmen\nto help me with my tasks.",
+                  title: AppL10n.pick('I am a Customer', 'أنا عميل'),
+                  subtitle: AppL10n.pick(
+                    "I'm looking for skilled craftsmen\nto help me with my tasks.",
+                    'أبحث عن حرفيين مهرة\nلمساعدتي في مهامي المنزلية.',
+                  ),
                   icon: Icons.person_rounded,
                   selected: _selected == UserRole.customer,
                   onTap: () => setState(() => _selected = UserRole.customer),
                 ),
                 const SizedBox(height: 18),
                 _RoleCard(
-                  title: 'I am a San3a (Craftsman)',
-                  subtitle:
-                      'I want to offer my services, find\njobs, and grow my business.',
+                  title: AppL10n.pick(
+                    'I am a San3a (Craftsman)',
+                    'أنا حرفي (مقدم خدمة)',
+                  ),
+                  subtitle: AppL10n.pick(
+                    'I want to offer my services, find\njobs, and grow my business.',
+                    'أريد تقديم خدماتي، والعثور على\nطلبات، وتنمية عملي.',
+                  ),
                   icon: Icons.engineering_rounded,
                   selected: _selected == UserRole.provider,
                   onTap: () => setState(() => _selected = UserRole.provider),
@@ -112,9 +123,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                       ),
                       shape: const StadiumBorder(),
                     ),
-                    child: const Text(
-                      'Continue',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.tr('Continue'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
@@ -85,11 +86,24 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
   void _verify() {
     if (!_isComplete) {
-      showMessage(context, 'Please enter the 4-digit verification code.', isError: true);
+      showMessage(
+        context,
+        AppL10n.pick(
+          'Please enter the 4-digit verification code.',
+          'يرجى إدخال رمز التحقق المكون من 4 أرقام.',
+        ),
+        isError: true,
+      );
       return;
     }
     if (widget.isReset) {
-      showMessage(context, 'Number verified! Please log in with your new credentials.');
+      showMessage(
+        context,
+        AppL10n.pick(
+          'Number verified! Please log in with your new credentials.',
+          'تم التحقق من الرقم! يرجى تسجيل الدخول ببياناتك الجديدة.',
+        ),
+      );
       Navigator.of(context).pushNamedAndRemoveUntil(
         AppRoutes.login,
         (Route<dynamic> _) => false,
@@ -139,9 +153,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Verify your number',
-                      style: TextStyle(
+                    Text(
+                      AppL10n.pick('Verify your number', 'تحقق من رقمك'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 27,
                         fontWeight: FontWeight.w800,
@@ -149,25 +163,30 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Enter the 4-digit code sent to',
+                      AppL10n.tr('Enter the 4-digit code sent to'),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.8),
                         fontSize: 14.5,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      widget.contact,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w800,
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Text(
+                        widget.contact,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 28),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: List<Widget>.generate(4, (int i) {
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: List<Widget>.generate(4, (int i) {
                         final bool isActive = i == _activeIndex && !_isComplete;
                         return Container(
                           width: 68,
@@ -199,6 +218,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ),
                         );
                       }),
+                      ),
                     ),
                     const SizedBox(height: 22),
                     Center(
@@ -213,8 +233,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                             children: <InlineSpan>[
                               TextSpan(
                                 text: _seconds == 0
-                                    ? 'Resend code '
-                                    : 'Resend code in ',
+                                    ? AppL10n.pick('Resend code ', 'إعادة إرسال الرمز ')
+                                    : AppL10n.pick('Resend code in ', 'إعادة إرسال الرمز خلال '),
                               ),
                               if (_seconds > 0)
                                 TextSpan(
@@ -248,9 +268,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ),
                           shape: const StadiumBorder(),
                         ),
-                        child: const Text(
-                          'Verify',
-                          style: TextStyle(
+                        child: Text(
+                          AppL10n.tr('Verify'),
+                          style: const TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                           ),

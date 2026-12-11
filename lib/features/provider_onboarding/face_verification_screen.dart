@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
 
@@ -19,11 +20,11 @@ class FaceVerificationScreen extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   const San3aBackButton(),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Face Verification',
+                      AppL10n.tr('Face Verification'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -55,9 +56,12 @@ class FaceVerificationScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Text(
-                            'Position your face in the frame',
-                            style: TextStyle(
+                          Text(
+                            AppL10n.pick(
+                              'Position your face in the frame',
+                              'ضع وجهك داخل الإطار',
+                            ),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,
@@ -65,7 +69,10 @@ class FaceVerificationScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Ensure good lighting and remove sunglasses.',
+                            AppL10n.pick(
+                              'Ensure good lighting and remove sunglasses.',
+                              'تأكد من الإضاءة الجيدة وأزل النظارات الشمسية.',
+                            ),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.72),
                               fontSize: 12.5,
@@ -101,14 +108,17 @@ class FaceVerificationScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.primary),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  CircleAvatar(radius: 5, backgroundColor: AppColors.primary),
-                  SizedBox(width: 8),
+                  const CircleAvatar(radius: 5, backgroundColor: AppColors.primary),
+                  const SizedBox(width: 8),
                   Text(
-                    'Face Detected (98%)',
-                    style: TextStyle(
+                    AppL10n.pick(
+                      'Face Detected (98%)',
+                      'تم التعرف على الوجه (98%)',
+                    ),
+                    style: const TextStyle(
                       color: AppColors.primary,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,

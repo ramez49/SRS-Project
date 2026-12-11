@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
@@ -80,21 +81,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: <Widget>[
                   const San3aBackButton(),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Login',
-                    style: TextStyle(
+                  Text(
+                    AppL10n.pick('Login', 'تسجيل الدخول'),
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text.rich(
+                  Text.rich(
                     TextSpan(
-                      style: TextStyle(color: Colors.white, fontSize: 15.5),
+                      style: const TextStyle(color: Colors.white, fontSize: 15.5),
                       children: <InlineSpan>[
-                        TextSpan(text: 'Welcome back to '),
                         TextSpan(
+                          text: AppL10n.pick('Welcome back to ', 'أهلا بكم مجدداً في '),
+                        ),
+                        const TextSpan(
                           text: 'SAN3A',
                           style: TextStyle(fontWeight: FontWeight.w800),
                         ),
@@ -102,21 +105,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 36),
-                  const _FieldLabel('Phone Number or Email'),
+                  _FieldLabel(AppL10n.tr('Phone Number or Email')),
                   const SizedBox(height: 8),
                   _WhiteInputField(
                     controller: _identifier,
-                    hint: 'Enter your phone number or Email',
+                    hint: AppL10n.pick(
+                      'Enter your phone number or Email',
+                      'أدخل رقم هاتفك أو بريدك الإلكتروني',
+                    ),
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
                     validator: Validators.emailOrPhone,
                   ),
                   const SizedBox(height: 20),
-                  const _FieldLabel('Password'),
+                  _FieldLabel(AppL10n.tr('Password')),
                   const SizedBox(height: 8),
                   _WhiteInputField(
                     controller: _password,
-                    hint: 'Enter your password',
+                    hint: AppL10n.tr('Enter your password'),
                     obscureText: _obscure,
                     textInputAction: TextInputAction.done,
                     validator: Validators.password,
@@ -133,14 +139,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 10),
                   Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
                       onPressed: () => Navigator.of(context).pushNamed(
                         AppRoutes.forgotPassword,
                       ),
-                      child: const Text(
-                        'Forgot Password?',
-                        style: TextStyle(
+                      child: Text(
+                        AppL10n.tr('Forgot Password?'),
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -172,9 +178,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 color: AppColors.primary,
                               ),
                             )
-                          : const Text(
-                              'Login',
-                              style: TextStyle(
+                          : Text(
+                              AppL10n.pick('Login', 'تسجيل الدخول'),
+                              style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -186,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Column(
                       children: <Widget>[
                         Text(
-                          "Don't have an account?",
+                          AppL10n.tr("Don't have an account?"),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.85),
                             fontSize: 14,
@@ -198,9 +204,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             AppRoutes.register,
                             arguments: widget.role,
                           ),
-                          child: const Text(
-                            'Create new account',
-                            style: TextStyle(
+                          child: Text(
+                            AppL10n.pick('Create new account', 'إنشاء حساب جديد'),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,
@@ -216,14 +222,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       spacing: 8,
                       children: <Widget>[
                         ActionChip(
-                          label: const Text('Demo Customer'),
+                          label: Text(AppL10n.pick('Demo Customer', 'تجربة عميل')),
                           onPressed: () {
                             _identifier.text = 'customer@san3a.app';
                             _password.text = 'Customer123';
                           },
                         ),
                         ActionChip(
-                          label: const Text('Demo Craftsman'),
+                          label: Text(AppL10n.pick('Demo Craftsman', 'تجربة حرفي')),
                           onPressed: () {
                             _identifier.text = 'provider@san3a.app';
                             _password.text = 'Provider123';

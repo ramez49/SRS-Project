@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -84,7 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           _OnboardingIllustration(type: item.illustration),
                           const SizedBox(height: 36),
                           Text(
-                            item.title,
+                            AppL10n.tr(item.title),
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: Colors.white,
@@ -95,7 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           const SizedBox(height: 14),
                           Text(
-                            item.subtitle,
+                            AppL10n.tr(item.subtitle),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.88),
@@ -142,7 +143,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ),
                     child: Text(
-                      _isLast ? 'Get Started' : 'Next',
+                      AppL10n.tr(_isLast ? 'Get Started' : 'Next'),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -158,7 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       : TextButton(
                           onPressed: _goNextFlow,
                           child: Text(
-                            'Skip',
+                            AppL10n.tr('Skip'),
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.55),
                               fontSize: 15,

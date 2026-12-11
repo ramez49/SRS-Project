@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/app_localizations.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/san3a_background.dart';
@@ -50,9 +51,9 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
               children: <Widget>[
                 const San3aBackButton(),
                 const SizedBox(height: 10),
-                const Text(
-                  'Choose Your Craft',
-                  style: TextStyle(
+                Text(
+                  AppL10n.tr('Choose Your Craft'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 27,
                     fontWeight: FontWeight.w800,
@@ -60,7 +61,10 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Select your primary service category\nto start receiving client requests.',
+                  AppL10n.pick(
+                    'Select your primary service category\nto start receiving client requests.',
+                    'اختر فئة خدمتك الأساسية\nلبدء استقبال طلبات العملاء.',
+                  ),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontSize: 14,
@@ -73,7 +77,10 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
                   onChanged: (_) => setState(() {}),
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    hintText: 'Search for your profession...',
+                    hintText: AppL10n.pick(
+                      'Search for your profession...',
+                      'ابحث عن مهنتك...',
+                    ),
                     hintStyle: TextStyle(
                       color: Colors.white.withValues(alpha: 0.55),
                       fontSize: 14,
@@ -135,9 +142,9 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
                           child: Stack(
                             children: <Widget>[
                               if (active)
-                                const Positioned(
+                                const PositionedDirectional(
                                   top: 10,
-                                  right: 10,
+                                  end: 10,
                                   child: CircleAvatar(
                                     radius: 11,
                                     backgroundColor: AppColors.primary,
@@ -161,7 +168,7 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
-                                      c.key,
+                                      AppL10n.tr(c.key),
                                       style: TextStyle(
                                         color: active
                                             ? AppColors.primary
@@ -196,9 +203,9 @@ class _ChooseCraftScreenState extends State<ChooseCraftScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Continue',
-                      style: TextStyle(
+                    child: Text(
+                      AppL10n.tr('Continue'),
+                      style: const TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
                       ),
