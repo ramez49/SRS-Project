@@ -122,7 +122,7 @@ abstract final class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          minimumSize: const Size.fromHeight(AppSizes.buttonMedium),
+          minimumSize: const Size(0, AppSizes.buttonMedium),
           shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
           textStyle: textTheme.labelLarge,
           elevation: 0,
@@ -132,7 +132,7 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          minimumSize: const Size.fromHeight(AppSizes.buttonMedium),
+          minimumSize: const Size(0, AppSizes.buttonMedium),
           shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
           textStyle: textTheme.labelLarge,
         ),
@@ -140,7 +140,7 @@ abstract final class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: scheme.primary,
-          minimumSize: const Size.fromHeight(AppSizes.buttonMedium),
+          minimumSize: const Size(0, AppSizes.buttonMedium),
           side: BorderSide(color: scheme.primary),
           shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
           textStyle: textTheme.labelLarge,
