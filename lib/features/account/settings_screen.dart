@@ -1,181 +1,229 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
-import '../../core/routes/app_routes.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
+import '../../core/widgets/san3a_background.dart';
 import '../../state/account_controller.dart';
-import '../../state/theme_controller.dart';
-import 'widgets/account_menu_tile.dart';
-import 'widgets/account_section.dart';
 
-class SettingsScreen extends StatelessWidget {
+/// Route: AppRoutes.settings ('/settings')
+/// "App Language" / "لغة البرنامج" matching Frame-37.png & Frame-38.png.
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _pickLanguage(BuildContext context) {
-    final AccountController controller = AccountController.instance;
-    return showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (BuildContext sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            for (final LanguageOption option in AccountController.languages)
-              ListTile(
-                title: Text(option.label),
-                trailing: controller.locale.languageCode ==
-                        option.locale.languageCode
-                    ? Icon(
-                        Icons.check,
-                        color: Theme.of(sheetContext).colorScheme.primary,
-                      )
-                    : null,
-                onTap: () {
-                  controller.setLocale(option.locale);
-                  Navigator.of(sheetContext).pop();
-                },
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
 
-  Future<void> _logout(BuildContext context) async {
-    final bool confirmed = await showConfirmDialog(
-      context,
-      title: 'Log out',
-      message: 'Are you sure you want to log out?',
-      confirmLabel: 'Log out',
-    );
-    if (!confirmed || !context.mounted) return;
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.login,
-      (Route<dynamic> route) => false,
-    );
-  }
+class _SettingsScreenState extends State<SettingsScreen> {
+  late String _langCode = AccountController.instance.locale.languageCode;
 
-  Future<void> _deleteAccount(BuildContext context) async {
-    final bool confirmed = await showConfirmDialog(
+  void _save() {
+    AccountController.instance.setLocale(Locale(_langCode));
+    showMessage(
       context,
-      title: 'Delete account',
-      message:
-          'This will permanently delete your account. This action cannot be undone.',
-      confirmLabel: 'Delete',
-      destructive: true,
+      _langCode == 'ar' ? 'تم حفظ اللغة العربية' : 'Language set to English',
     );
-    if (!confirmed || !context.mounted) return;
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      AppRoutes.login,
-      (Route<dynamic> route) => false,
-    );
+    Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final AccountController controller = AccountController.instance;
-    final ThemeController themeController = ThemeController.instance;
+    final bool isAr = _langCode == 'ar';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: ListenableBuilder(
-              listenable: Listenable.merge(
-                <Listenable>[controller, themeController],
-              ),
-              builder: (BuildContext context, _) {
-                return ListView(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
+      body: San3aBackground(
+        showGrid: false,
+        showAccentLines: false,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+            child: Column(
+              crossAxisAlignment:
+                  isAr ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
                   children: <Widget>[
-                    AccountSection(
-                      title: 'General',
-                      children: <Widget>[
-                        SwitchListTile(
-                          title: const Text('Dark mode'),
-                          subtitle: const Text('SAN3A emerald dark theme'),
-                          value: themeController.isDark,
-                          onChanged: (_) => themeController.toggle(),
+                    const San3aBackButton(),
+                    Expanded(
+                      child: Text(
+                        isAr ? 'لغة البرنامج' : 'App Language',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
                         ),
-                        AccountMenuTile(
-                          icon: Icons.language,
-                          title: 'Language',
-                          subtitle: controller.languageLabel,
-                          onTap: () => _pickLanguage(context),
-                        ),
-                        AccountMenuTile(
-                          icon: Icons.location_on_outlined,
-                          title: 'Saved addresses',
-                          onTap: () => Navigator.of(context)
-                              .pushNamed(AppRoutes.addresses),
-                        ),
-                      ],
+                      ),
                     ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AccountSection(
-                      title: 'Notifications',
-                      children: <Widget>[
-                        SwitchListTile(
-                          title: const Text('Push notifications'),
-                          value: controller.pushEnabled,
-                          onChanged: controller.setPushEnabled,
-                        ),
-                        SwitchListTile(
-                          title: const Text('Booking updates'),
-                          subtitle: const Text(
-                            'Status changes and technician arrival',
-                          ),
-                          value: controller.bookingUpdates,
-                          onChanged: controller.pushEnabled
-                              ? controller.setBookingUpdates
-                              : null,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AccountSection(
-                      title: 'About',
-                      children: <Widget>[
-                        AccountMenuTile(
-                          icon: Icons.info_outline,
-                          title: 'About SAN3A',
-                          onTap: () => showAboutDialog(
-                            context: context,
-                            applicationName: 'SAN3A',
-                            applicationVersion: '1.0.0',
-                            children: const <Widget>[
-                              Text(
-                                'On-demand home services with verified technicians.',
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AccountSection(
-                      children: <Widget>[
-                        AccountMenuTile(
-                          icon: Icons.logout,
-                          title: 'Log out',
-                          onTap: () => _logout(context),
-                        ),
-                        AccountMenuTile(
-                          icon: Icons.delete_forever_outlined,
-                          title: 'Delete account',
-                          destructive: true,
-                          onTap: () => _deleteAccount(context),
-                        ),
-                      ],
-                    ),
+                    const SizedBox(width: 40),
                   ],
-                );
-              },
+                ),
+                const SizedBox(height: 32),
+                Text(
+                  isAr ? 'أختر لغتك' : 'Choose Preferred Language',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  isAr
+                      ? 'أختر اللغة التي تريدها علي البرنامج'
+                      : 'Select your primary language for the app interface.',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.72),
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                _LanguageTile(
+                  badgeText: 'ع',
+                  badgeColor: AppColors.primary,
+                  title: 'العربية',
+                  subtitle: isAr ? 'Arabic (موصى به)' : 'Arabic',
+                  selected: isAr,
+                  onTap: () => setState(() => _langCode = 'ar'),
+                ),
+                const SizedBox(height: 16),
+                _LanguageTile(
+                  badgeText: 'EN',
+                  badgeColor: const Color(0xFF1D4ED8),
+                  title: 'English',
+                  subtitle: isAr
+                      ? 'English (US)'
+                      : 'English (US) • Recommended',
+                  selected: !isAr,
+                  onTap: () => setState(() => _langCode = 'en'),
+                ),
+                const Spacer(),
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: OutlinedButton(
+                    onPressed: _save,
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(
+                        color: AppColors.primary,
+                        width: 2,
+                      ),
+                      shape: const StadiumBorder(),
+                    ),
+                    child: Text(
+                      isAr ? 'حفظ التغييرات' : 'Save Changes',
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({
+    required this.badgeText,
+    required this.badgeColor,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String badgeText;
+  final Color badgeColor;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+        decoration: BoxDecoration(
+          color: AppColors.emeraldCard,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: selected ? AppColors.primary : Colors.transparent,
+            width: 1.8,
+          ),
+        ),
+        child: Row(
+          children: <Widget>[
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: badgeColor.withValues(alpha: 0.22),
+              child: Text(
+                badgeText,
+                style: TextStyle(
+                  color: badgeColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      color: selected
+                          ? AppColors.primary
+                          : Colors.white.withValues(alpha: 0.65),
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected ? AppColors.primary : Colors.transparent,
+                border: Border.all(
+                  color: selected
+                      ? AppColors.primary
+                      : Colors.white.withValues(alpha: 0.35),
+                  width: 2,
+                ),
+              ),
+              child: selected
+                  ? const Icon(
+                      Icons.check_rounded,
+                      size: 16,
+                      color: Color(0xFF052E20),
+                    )
+                  : null,
+            ),
+          ],
         ),
       ),
     );

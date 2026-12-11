@@ -28,6 +28,7 @@ abstract final class AppRoutes {
   static const String setBudget = '/booking/budget';
   static const String bookingConfirmed = '/booking/confirmed';
   static const String bookingDetails = '/booking/details';
+  static const String invoiceSummary = '/invoice';
   static const String inspectionReport = '/booking/inspection';
 
   // Chat & Call
@@ -40,4 +41,8 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String savedProviders = '/saved';
   static const String addresses = '/addresses';
+  static const String helpSupport = '/support';
+  static const String usageGuide = '/support/guide';
+  static const String supportChat = '/support/chat';
+  static const String emailUs = '/support/email';
 }

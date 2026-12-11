@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
-import '../../core/widgets/ux_states.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/san3a_background.dart';
+import '../../core/widgets/san3a_tech_avatar.dart';
 import '../../data/models/booking.dart';
 import '../../state/bookings_controller.dart';
 
-enum _BookingFilter { all, active, completed }
-
-/// Full Bookings tab replacing the old "Coming Soon" placeholder.
+/// My Orders tab matching Frame 12.png (Upcoming) and completed.png (Completed).
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
 
@@ -17,155 +16,391 @@ class BookingsScreen extends StatefulWidget {
 }
 
 class _BookingsScreenState extends State<BookingsScreen> {
-  _BookingFilter _filter = _BookingFilter.all;
+  bool _showCompleted = false;
 
   @override
   Widget build(BuildContext context) {
     final BookingsController controller = BookingsController.instance;
-    final ThemeData theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Bookings')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushNamed(context, AppRoutes.createRequest),
-        icon: const Icon(Icons.auto_awesome),
-        label: const Text('New Request'),
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: ListenableBuilder(
-              listenable: controller,
-              builder: (BuildContext context, _) {
-                final List<Booking> items = controller.bookings.where((Booking b) {
-                  return switch (_filter) {
-                    _BookingFilter.all => true,
-                    _BookingFilter.active => !b.isCompleted,
-                    _BookingFilter.completed => b.isCompleted,
-                  };
-                }).toList();
+      body: San3aBackground(
+        child: SafeArea(
+          bottom: false,
+          child: ListenableBuilder(
+            listenable: controller,
+            builder: (BuildContext context, _) {
+              final List<Booking> upcoming = controller.bookings
+                  .where((Booking b) => !b.isCompleted)
+                  .toList();
+              final List<Booking> completed = controller.bookings
+                  .where((Booking b) => b.isCompleted)
+                  .toList();
 
-                return Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.sm,
-                        AppSpacing.lg,
-                        AppSpacing.sm,
-                      ),
-                      child: Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.xs,
-                        children: <Widget>[
-                          ChoiceChip(
-                            label: const Text('All'),
-                            selected: _filter == _BookingFilter.all,
-                            onSelected: (_) =>
-                                setState(() => _filter = _BookingFilter.all),
-                          ),
-                          ChoiceChip(
-                            label: const Text('Active'),
-                            selected: _filter == _BookingFilter.active,
-                            onSelected: (_) =>
-                                setState(() => _filter = _BookingFilter.active),
-                          ),
-                          ChoiceChip(
-                            label: const Text('Completed'),
-                            selected: _filter == _BookingFilter.completed,
-                            onSelected: (_) => setState(
-                              () => _filter = _BookingFilter.completed,
-                            ),
-                          ),
-                        ],
+              return Column(
+                children: <Widget>[
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(20, 12, 20, 18),
+                    child: Center(
+                      child: Text(
+                        'My Orders',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
-                    Expanded(
-                      child: items.isEmpty
-                          ? AppEmptyWidget(
-                              title: 'No bookings here',
-                              subtitle:
-                                  'Start an AI diagnosis to request a verified craftsman.',
-                              icon: Icons.event_note_outlined,
-                              actionLabel: 'Request service',
-                              onAction: () => Navigator.pushNamed(
-                                context,
-                                AppRoutes.createRequest,
-                              ),
-                            )
-                          : ListView.builder(
-                              padding: const EdgeInsets.fromLTRB(
-                                AppSpacing.lg,
-                                AppSpacing.sm,
-                                AppSpacing.lg,
-                                AppSizes.listBottomInset,
-                              ),
-                              itemCount: items.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                final Booking booking = items[index];
-                                return AnimatedListItem(
-                                  index: index,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                      bottom: AppSpacing.md,
-                                    ),
-                                    child: Card(
-                                      child: ListTile(
-                                        onTap: () => Navigator.pushNamed(
-                                          context,
-                                          AppRoutes.bookingDetails,
-                                          arguments: booking,
-                                        ),
-                                        contentPadding:
-                                            const EdgeInsets.all(AppSpacing.md),
-                                        leading: CircleAvatar(
-                                          backgroundColor:
-                                              theme.colorScheme.primaryContainer,
-                                          child: Icon(
-                                            booking.service.icon,
-                                            color: theme
-                                                .colorScheme.onPrimaryContainer,
-                                          ),
-                                        ),
-                                        title: Text(
-                                          '${booking.service.name} (#${booking.id})',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        subtitle: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            const SizedBox(height: AppSpacing.xs),
-                                            Text(
-                                              '${booking.status} • ${booking.provider ?? 'Assigning'}',
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                            const SizedBox(height: AppSpacing.sm),
-                                            LinearProgressIndicator(
-                                              value: booking.progress,
-                                              borderRadius: AppRadius.smAll,
-                                            ),
-                                          ],
-                                        ),
-                                        trailing: const Icon(Icons.chevron_right),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: _TabPill(
+                            label: 'Upcoming',
+                            active: !_showCompleted,
+                            onTap: () =>
+                                setState(() => _showCompleted = false),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: _TabPill(
+                            label: 'Completed',
+                            active: _showCompleted,
+                            onTap: () => setState(() => _showCompleted = true),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                );
-              },
-            ),
+                  ),
+                  const SizedBox(height: 22),
+                  Expanded(
+                    child: _showCompleted
+                        ? _CompletedList(completed: completed)
+                        : _UpcomingList(upcoming: upcoming),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
+}
+
+class _TabPill extends StatelessWidget {
+  const _TabPill({
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 44,
+        decoration: BoxDecoration(
+          color: active ? AppColors.primary : Colors.white,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          style: TextStyle(
+            color: active ? Colors.white : const Color(0xFF64748B),
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _UpcomingList extends StatelessWidget {
+  const _UpcomingList({required this.upcoming});
+
+  final List<Booking> upcoming;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Booking> items = upcoming.isNotEmpty
+        ? upcoming
+        : <Booking>[];
+
+    if (items.isEmpty) {
+      return Center(
+        child: Text(
+          'No upcoming orders',
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.78),
+            fontSize: 15,
+          ),
+        ),
+      );
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      itemCount: items.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      itemBuilder: (BuildContext context, int i) {
+        final Booking b = items[i];
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+                child: Row(
+                  children: <Widget>[
+                    const San3aTechAvatar(size: 52),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            b.provider ?? 'Ahmed Hassan',
+                            style: const TextStyle(
+                              color: Color(0xFF0F2A23),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${b.service.name} • ${b.schedule}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFF64748B),
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF08A),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        b.status,
+                        style: const TextStyle(
+                          color: Color(0xFFB45309),
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1, color: Color(0xFFE2E8F0)),
+              InkWell(
+                onTap: () => Navigator.of(context).pushNamed(
+                  AppRoutes.bookingDetails,
+                  arguments: b,
+                ),
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(20),
+                ),
+                child: const SizedBox(
+                  width: double.infinity,
+                  height: 46,
+                  child: Center(
+                    child: Text(
+                      'View Details',
+                      style: TextStyle(
+                        color: Color(0xFF0284C7),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CompletedList extends StatelessWidget {
+  const _CompletedList({required this.completed});
+
+  final List<Booking> completed;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<_CompletedMock> rows = completed.isNotEmpty
+        ? completed
+            .map(
+              (Booking b) => _CompletedMock(
+                name: b.provider ?? 'Ahmed Hassan',
+                role: b.service.name,
+                date: b.schedule,
+                price: '${b.report?.total ?? b.service.inspectionFee} EGP',
+              ),
+            )
+            .toList()
+        : const <_CompletedMock>[
+            _CompletedMock(
+              name: 'Ahmed Hassan',
+              role: 'Electrician',
+              date: '15 jun 2026, 10:00 AM',
+              price: '150 EGP',
+            ),
+            _CompletedMock(
+              name: 'Mahmoud Ahmed',
+              role: 'Plumber',
+              date: '02 Sep 2026, 04:00 PM',
+              price: '200 EGP',
+            ),
+            _CompletedMock(
+              name: 'Kareem Sayed',
+              role: 'Cleaner',
+              date: '21 Oct 2026, 02:30 PM',
+              price: '100 EGP',
+            ),
+          ];
+
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      itemCount: rows.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      itemBuilder: (BuildContext context, int i) {
+        final _CompletedMock item = rows[i];
+        return GestureDetector(
+          onTap: () => Navigator.of(context).pushNamed(
+            AppRoutes.invoiceSummary,
+            arguments: <String, Object?>{
+              'client': 'Youssef Mahmoud',
+              'service': item.role,
+              'price': item.price,
+            },
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      const San3aTechAvatar(size: 52),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              item.name,
+                              style: const TextStyle(
+                                color: Color(0xFF0F2A23),
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.role,
+                              style: const TextStyle(
+                                color: Color(0xFF64748B),
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFDCFCE7),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Text(
+                          'Completed',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text(
+                        item.date,
+                        style: const TextStyle(
+                          color: Color(0xFF64748B),
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        item.price,
+                        style: const TextStyle(
+                          color: Color(0xFF0F2A23),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CompletedMock {
+  const _CompletedMock({
+    required this.name,
+    required this.role,
+    required this.date,
+    required this.price,
+  });
+
+  final String name;
+  final String role;
+  final String date;
+  final String price;
 }

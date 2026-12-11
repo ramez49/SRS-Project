@@ -25,8 +25,10 @@ import '../../features/bookings/set_budget_screen.dart';
 import '../../features/categories/categories_screen.dart';
 import '../../features/categories/category_technicians_screen.dart';
 import '../../features/chat/chat_room_screen.dart';
+import '../../features/chat/voice_call_screen.dart';
 import '../../features/details/booking_details_screen.dart';
 import '../../features/details/inspection_report_screen.dart';
+import '../../features/details/invoice_summary_screen.dart';
 import '../../features/details/reviews_screen.dart';
 import '../../features/details/service_details_screen.dart';
 import '../../features/details/technician_details_screen.dart';
@@ -37,6 +39,10 @@ import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/support/email_us_screen.dart';
+import '../../features/support/help_support_screen.dart';
+import '../../features/support/support_chat_screen.dart';
+import '../../features/support/usage_guide_screen.dart';
 import 'app_routes.dart';
 
 /// Unified central router connecting every screen across SAN3A.
@@ -215,7 +221,44 @@ abstract final class AppRouter {
           settings,
         );
       case AppRoutes.voiceCall:
-        return _unavailable(settings, 'Voice Call');
+        String calleeName = 'Ahmed Hassan';
+        bool isProvider = false;
+        if (args is Map<String, Object?>) {
+          if (args['name'] is String) calleeName = args['name']! as String;
+          if (args['isProvider'] is bool) {
+            isProvider = args['isProvider']! as bool;
+          }
+        }
+        return _slide(
+          VoiceCallScreen(
+            calleeName: calleeName,
+            isProviderMode: isProvider,
+          ),
+          settings,
+        );
+      case AppRoutes.invoiceSummary:
+        String client = 'Youssef Mahmoud';
+        String service = 'Electrical Repair';
+        String total = '250 EGP';
+        bool showBackToHome = false;
+        if (args is Map<String, Object?>) {
+          if (args['client'] is String) client = args['client']! as String;
+          if (args['service'] is String) service = args['service']! as String;
+          if (args['price'] is String) total = args['price']! as String;
+          if (args['showBackToHome'] is bool) {
+            showBackToHome = args['showBackToHome']! as bool;
+          }
+        }
+        return _slide(
+          InvoiceSummaryScreen(
+            clientName: client,
+            serviceName: service,
+            totalAmount: total,
+            basePrice: total,
+            showBackToHome: showBackToHome,
+          ),
+          settings,
+        );
       case AppRoutes.bookingDetails:
         if (args is Booking) {
           return _slide(BookingDetailsScreen(booking: args), settings);
@@ -236,6 +279,15 @@ abstract final class AppRouter {
         if (args is ChatThread) {
           return _slide(ChatRoomScreen(thread: args), settings);
         }
+        if (args is Map<String, Object?> && args['thread'] is ChatThread) {
+          return _slide(
+            ChatRoomScreen(
+              thread: args['thread']! as ChatThread,
+              isProviderMode: args['isProvider'] == true,
+            ),
+            settings,
+          );
+        }
         return _unavailable(settings, 'Conversation');
       case AppRoutes.profile:
         return _slide(const ProfileScreen(), settings);
@@ -250,6 +302,14 @@ abstract final class AppRouter {
         );
       case AppRoutes.addresses:
         return _slide(const AddressesScreen(), settings);
+      case AppRoutes.helpSupport:
+        return _slide(const HelpSupportScreen(), settings);
+      case AppRoutes.usageGuide:
+        return _slide(const UsageGuideScreen(), settings);
+      case AppRoutes.supportChat:
+        return _slide(const SupportChatScreen(), settings);
+      case AppRoutes.emailUs:
+        return _slide(const EmailUsScreen(), settings);
       default:
         return _fade(const SplashScreen(), settings);
     }

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
-import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_text_field.dart';
+import '../../core/widgets/san3a_background.dart';
+import '../../data/models/account_models.dart';
 import '../../state/account_controller.dart';
 
+/// Route: AppRoutes.editProfile ('/profile/edit')
+/// "Personal Information" matching Frame.png.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -14,125 +16,215 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final AccountController _controller = AccountController.instance;
-  late final TextEditingController _firstName;
-  late final TextEditingController _lastName;
+  late final TextEditingController _name;
   late final TextEditingController _phone;
   late final TextEditingController _email;
 
   @override
   void initState() {
     super.initState();
-    final p = _controller.profile;
-    _firstName = TextEditingController(text: p.firstName);
-    _lastName = TextEditingController(text: p.lastName);
-    _phone = TextEditingController(text: p.phone);
+    final UserProfile p = AccountController.instance.profile;
+    _name = TextEditingController(
+      text: p.fullName.isNotEmpty ? p.fullName : 'Youssef',
+    );
+    _phone = TextEditingController(
+      text: p.phone.isNotEmpty ? p.phone : '+20 1064634660',
+    );
     _email = TextEditingController(text: p.email);
   }
 
   @override
   void dispose() {
-    _firstName.dispose();
-    _lastName.dispose();
+    _name.dispose();
     _phone.dispose();
     _email.dispose();
     super.dispose();
   }
 
-  String? _required(String? value, String label) =>
-      (value == null || value.trim().isEmpty) ? '$label is required' : null;
-
-  String? _validatePhone(String? value) {
-    final String v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Phone is required';
-    if (!RegExp(r'^\+?[0-9 ]{10,15}$').hasMatch(v)) {
-      return 'Enter a valid phone number';
-    }
-    return null;
-  }
-
-  String? _validateEmail(String? value) {
-    final String v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Email is required';
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)) {
-      return 'Enter a valid email address';
-    }
-    return null;
-  }
-
   void _save() {
-    if (!_formKey.currentState!.validate()) return;
-    _controller.updateProfile(
-      _controller.profile.copyWith(
-        firstName: _firstName.text.trim(),
-        lastName: _lastName.text.trim(),
+    final List<String> parts = _name.text.trim().split(RegExp(r'\s+'));
+    final UserProfile current = AccountController.instance.profile;
+    AccountController.instance.updateProfile(
+      current.copyWith(
+        firstName: parts.isNotEmpty ? parts.first : 'Youssef',
+        lastName: parts.length > 1 ? parts.sublist(1).join(' ') : '',
         phone: _phone.text.trim(),
         email: _email.text.trim(),
       ),
     );
-    showMessage(context, 'Profile updated');
+    showMessage(context, 'Changes saved successfully');
     Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Edit profile')),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: San3aBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
                   children: <Widget>[
-                    AppTextField(
-                      controller: _firstName,
-                      label: 'First name',
-                      textInputAction: TextInputAction.next,
-                      validator: (String? v) => _required(v, 'First name'),
+                    const San3aBackButton(),
+                    const Expanded(
+                      child: Text(
+                        'Personal Information',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      controller: _lastName,
-                      label: 'Last name',
-                      textInputAction: TextInputAction.next,
-                      validator: (String? v) => _required(v, 'Last name'),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      controller: _phone,
-                      label: 'Phone',
-                      keyboardType: TextInputType.phone,
-                      textInputAction: TextInputAction.next,
-                      validator: _validatePhone,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      controller: _email,
-                      label: 'Email',
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.done,
-                      validator: _validateEmail,
-                      onFieldSubmitted: (_) => _save(),
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AppButton(
-                      label: 'Save changes',
-                      icon: Icons.check_rounded,
-                      onPressed: _save,
-                    ),
+                    const SizedBox(width: 40),
                   ],
                 ),
-              ),
+                const SizedBox(height: 26),
+                Center(
+                  child: Stack(
+                    children: <Widget>[
+                      CircleAvatar(
+                        radius: 44,
+                        backgroundColor: AppColors.primary,
+                        child: Text(
+                          _name.text.isNotEmpty
+                              ? _name.text[0].toUpperCase()
+                              : 'Y',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: Container(
+                          width: 28,
+                          height: 28,
+                          decoration: const BoxDecoration(
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.edit_rounded,
+                            color: Color(0xFF052E20),
+                            size: 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 28),
+                const _InfoLabel('Full Name'),
+                const SizedBox(height: 8),
+                _InfoField(controller: _name, hint: 'Enter your full name'),
+                const SizedBox(height: 18),
+                const _InfoLabel('Phone Number'),
+                const SizedBox(height: 8),
+                _InfoField(
+                  controller: _phone,
+                  hint: '+20 1064634660',
+                  keyboardType: TextInputType.phone,
+                ),
+                const SizedBox(height: 18),
+                const _InfoLabel('Email Address'),
+                const SizedBox(height: 8),
+                _InfoField(
+                  controller: _email,
+                  hint: 'Enter your email',
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                const Spacer(),
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: ElevatedButton(
+                    onPressed: _save,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    child: const Text(
+                      'Save Changes',
+                      style: TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoLabel extends StatelessWidget {
+  const _InfoLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+  }
+}
+
+class _InfoField extends StatelessWidget {
+  const _InfoField({
+    required this.controller,
+    required this.hint,
+    this.keyboardType,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final TextInputType? keyboardType;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      keyboardType: keyboardType,
+      style: const TextStyle(
+        color: Color(0xFF0F2A23),
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 16,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
         ),
       ),
     );
