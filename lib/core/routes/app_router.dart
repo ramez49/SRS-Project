@@ -36,6 +36,20 @@ import '../../features/location/my_location_screen.dart';
 import '../../features/location/select_location_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/provider/active_job_screen.dart';
+import '../../features/provider/all_requests_screen.dart';
+import '../../features/provider/job_arrived_screen.dart';
+import '../../features/provider/job_in_progress_screen.dart';
+import '../../features/provider/navigation_screen.dart';
+import '../../features/provider/provider_shell.dart';
+import '../../features/provider/review_request_screen.dart';
+import '../../features/provider/security_id_status_screen.dart';
+import '../../features/provider/select_verified_jobs_screen.dart';
+import '../../features/provider/update_document_screen.dart';
+import '../../features/provider_onboarding/choose_craft_screen.dart';
+import '../../features/provider_onboarding/face_verification_screen.dart';
+import '../../features/provider_onboarding/identity_verification_screen.dart';
+import '../../features/provider_onboarding/work_area_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/splash/splash_screen.dart';
@@ -109,8 +123,39 @@ abstract final class AppRouter {
           settings,
         );
       case AppRoutes.chooseCraft:
+        return _slide(const ChooseCraftScreen(), settings);
+      case AppRoutes.workArea:
+        return _slide(
+          WorkAreaScreen(isFromProfile: args == true),
+          settings,
+        );
+      case AppRoutes.identityVerification:
+        return _slide(const IdentityVerificationScreen(), settings);
+      case AppRoutes.faceVerification:
+        return _slide(const FaceVerificationScreen(), settings);
       case AppRoutes.providerHome:
-        return _fade(MainShell(homeRepository: homeRepo), settings);
+        return _fade(
+          ProviderShell(initialIndex: args is int ? args : 0),
+          settings,
+        );
+      case AppRoutes.allRequests:
+        return _slide(const AllRequestsScreen(), settings);
+      case AppRoutes.reviewRequest:
+        return _slide(const ReviewRequestScreen(), settings);
+      case AppRoutes.activeJob:
+        return _slide(const ActiveJobScreen(), settings);
+      case AppRoutes.providerNavigation:
+        return _slide(const NavigationScreen(), settings);
+      case AppRoutes.jobArrived:
+        return _slide(const JobArrivedScreen(), settings);
+      case AppRoutes.jobInProgress:
+        return _slide(const JobInProgressScreen(), settings);
+      case AppRoutes.selectVerifiedJobs:
+        return _slide(const SelectVerifiedJobsScreen(), settings);
+      case AppRoutes.securityIdStatus:
+        return _slide(const SecurityIdStatusScreen(), settings);
+      case AppRoutes.updateDocument:
+        return _slide(const UpdateDocumentScreen(), settings);
       case AppRoutes.home:
         return _fade(
           MainShell(

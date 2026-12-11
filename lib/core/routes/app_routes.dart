@@ -9,7 +9,19 @@ abstract final class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String otpVerification = '/otp';
   static const String chooseCraft = '/provider/choose-craft';
+  static const String workArea = '/provider/work-area';
+  static const String identityVerification = '/provider/identity';
+  static const String faceVerification = '/provider/face-verification';
   static const String providerHome = '/provider/home';
+  static const String allRequests = '/provider/all-requests';
+  static const String reviewRequest = '/provider/review-request';
+  static const String activeJob = '/provider/active-job';
+  static const String providerNavigation = '/provider/navigation';
+  static const String jobArrived = '/provider/arrived';
+  static const String jobInProgress = '/provider/in-progress';
+  static const String selectVerifiedJobs = '/provider/verified-jobs';
+  static const String securityIdStatus = '/provider/security-status';
+  static const String updateDocument = '/provider/update-document';
   static const String home = '/home';
 
   // Discovery & Search

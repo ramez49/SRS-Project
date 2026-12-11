@@ -260,7 +260,7 @@ class _CompletedList extends StatelessWidget {
                 name: b.provider ?? 'Ahmed Hassan',
                 role: b.service.name,
                 date: b.schedule,
-                price: '${b.report?.total ?? b.service.inspectionFee} EGP',
+                price: '${b.report?.total ?? b.service.minPrice} EGP',
               ),
             )
             .toList()
