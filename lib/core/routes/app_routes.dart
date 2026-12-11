@@ -16,6 +16,9 @@ abstract final class AppRoutes {
   static const String search = '/search';
   static const String notifications = '/notifications';
   static const String categories = '/categories';
+  static const String categoryTechnicians = '/categories/technicians';
+  static const String myLocation = '/location';
+  static const String selectLocation = '/location/select';
 
   // Details, AI Diagnosis & Inspection Flow
   static const String technicianDetails = '/technician';

@@ -21,11 +21,14 @@ import '../../features/auth/role_selection_screen.dart';
 import '../../features/auth/welcome_auth_screen.dart';
 import '../../features/bookings/create_request_screen.dart';
 import '../../features/categories/categories_screen.dart';
+import '../../features/categories/category_technicians_screen.dart';
 import '../../features/chat/chat_room_screen.dart';
 import '../../features/details/booking_details_screen.dart';
 import '../../features/details/inspection_report_screen.dart';
 import '../../features/details/service_details_screen.dart';
 import '../../features/details/technician_details_screen.dart';
+import '../../features/location/my_location_screen.dart';
+import '../../features/location/select_location_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/search/search_screen.dart';
@@ -113,9 +116,38 @@ abstract final class AppRouter {
             selectedCategoryId: args is String ? args : null,
           ),
         );
+      case AppRoutes.categoryTechnicians:
+        return _slide(
+          CategoryTechniciansScreen(
+            categoryId: args is String ? args : 'plumbing',
+          ),
+          settings,
+        );
+      case AppRoutes.myLocation:
+        return _slide(
+          MyLocationScreen(
+            initialLocation:
+                args is String ? args : 'El-Mahmoudeya, Beheira',
+          ),
+          settings,
+        );
+      case AppRoutes.selectLocation:
+        return _slide(
+          SelectLocationScreen(
+            initialLocation:
+                args is String ? args : 'El-Mahmoudeya, Beheira',
+          ),
+          settings,
+        );
       case AppRoutes.technicianDetails:
         if (args is Technician) {
           return _slide(TechnicianDetailsScreen(technician: args), settings);
+        }
+        if (args is Map<String, Object?> && args['technician'] is Technician) {
+          return _slide(
+            TechnicianDetailsScreen(technician: args['technician']! as Technician),
+            settings,
+          );
         }
         return _unavailable(settings, 'Technician');
       case AppRoutes.serviceDetails:

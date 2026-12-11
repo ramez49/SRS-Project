@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
-import '../../core/widgets/state_view.dart';
-import '../../core/widgets/ux_states.dart';
-import '../../data/models/category_selection.dart';
+import '../../core/routes/app_routes.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/san3a_background.dart';
+import '../../core/widgets/san3a_tech_avatar.dart';
 import '../../data/models/home_data.dart';
-import '../../data/models/service_category.dart';
 import '../../data/models/technician.dart';
 import '../../data/repositories/home_repository.dart';
-import '../home/widgets/category_tile.dart';
 
+/// Route: AppRoutes.categories ('/categories') — "All Service" matching Frame 28.png.
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({
     super.key,
@@ -25,123 +24,323 @@ class CategoriesScreen extends StatefulWidget {
 }
 
 class _CategoriesScreenState extends State<CategoriesScreen> {
-  late Future<HomeData> _future = widget.repository.fetchHome();
+  final TextEditingController _search = TextEditingController();
+  late String _selectedFilter = widget.selectedCategoryId ?? 'all';
+  List<Technician> _technicians = <Technician>[];
 
-  void _retry() {
-    setState(() => _future = widget.repository.fetchHome());
+  static const List<MapEntry<String, String>> _filters =
+      <MapEntry<String, String>>[
+    MapEntry<String, String>('all', 'All'),
+    MapEntry<String, String>('plumbing', 'Plumbing'),
+    MapEntry<String, String>('cleaning', 'Cleaning'),
+    MapEntry<String, String>('electrical', 'Electrical'),
+    MapEntry<String, String>('carpentry', 'Carpentry'),
+    MapEntry<String, String>('painting', 'Painting'),
+    MapEntry<String, String>('ac', 'AC Repair'),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
   }
 
-  void _select(String id) {
-    final String? next = id == widget.selectedCategoryId ? null : id;
-    Navigator.pop(context, CategorySelection(next));
+  Future<void> _load() async {
+    final HomeData data = await widget.repository.fetchHome();
+    if (!mounted) return;
+    setState(() => _technicians = data.technicians);
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  List<Technician> get _filtered {
+    final String q = _search.text.trim().toLowerCase();
+    return _technicians.where((Technician t) {
+      final bool catMatch = _selectedFilter == 'all' ||
+          t.categoryId.toLowerCase() == _selectedFilter.toLowerCase();
+      final bool queryMatch = q.isEmpty ||
+          t.name.toLowerCase().contains(q) ||
+          t.profession.toLowerCase().contains(q) ||
+          t.area.toLowerCase().contains(q);
+      return catMatch && queryMatch;
+    }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    final List<Technician> items = _filtered;
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('All services'),
-        actions: <Widget>[
-          if (widget.selectedCategoryId != null)
-            TextButton(
-              onPressed: () =>
-                  Navigator.pop(context, const CategorySelection(null)),
-              child: const Text('Clear filter'),
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: FutureBuilder<HomeData>(
-              future: _future,
-              builder:
-                  (BuildContext context, AsyncSnapshot<HomeData> snapshot) {
-                final HomeData? data = snapshot.data;
-                if (snapshot.hasError) {
-                  return StateView(
-                    icon: Icons.cloud_off,
-                    title: 'Something went wrong',
-                    message: 'We could not load the services.',
-                    actionLabel: 'Try again',
-                    onAction: _retry,
-                  );
-                }
-                if (data == null) {
-                  return const AppLoadingWidget(
-                    message: 'Loading services...',
-                  );
-                }
-                return _buildGrid(data);
-              },
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildGrid(HomeData data) {
-    final TextTheme text = Theme.of(context).textTheme;
-    final TextScaler scaler = MediaQuery.textScalerOf(context);
-    final double tileHeight =
-        scaler.scale(AppSizes.categoryTileHeight) + AppSpacing.lg;
-    final double captionHeight =
-        scaler.scale(AppSizes.iconSm) + AppSpacing.xs;
-
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      children: <Widget>[
-        Text('Choose a service', style: text.titleLarge),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          'Technicians on Home are filtered by the service you pick.',
-          style: text.bodyMedium,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.zero,
-          itemCount: data.categories.length,
-          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: AppSizes.categoryTileWidth * 1.5,
-            mainAxisExtent: tileHeight + AppSpacing.xs + captionHeight,
-            mainAxisSpacing: AppSpacing.md,
-            crossAxisSpacing: AppSpacing.md,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            final ServiceCategory category = data.categories[index];
-            final int count = _countFor(data.technicians, category.id);
-            return Column(
-              key: ValueKey<String>(category.id),
-              children: <Widget>[
-                SizedBox(
-                  height: tileHeight,
-                  width: double.infinity,
-                  child: CategoryTile(
-                    category: category,
-                    isSelected: category.id == widget.selectedCategoryId,
-                    onTap: () => _select(category.id),
+      body: San3aBackground(
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 16, 12),
+                child: Row(
+                  children: <Widget>[
+                    const San3aBackButton(),
+                    const Expanded(
+                      child: Text(
+                        'All Service',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 40),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: TextField(
+                  controller: _search,
+                  onChanged: (_) => setState(() {}),
+                  style: const TextStyle(color: Color(0xFF0F2A23)),
+                  decoration: InputDecoration(
+                    hintText: 'Search for plumber, electrician...',
+                    hintStyle: const TextStyle(
+                      color: Color(0xFF94A3B8),
+                      fontSize: 14,
+                    ),
+                    filled: true,
+                    fillColor: Colors.white,
+                    suffixIcon: const Icon(
+                      Icons.search_rounded,
+                      color: Color(0xFF94A3B8),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(28),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  count == 1 ? '1 technician' : '$count technicians',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.bodySmall,
+              ),
+              const SizedBox(height: 16),
+              // White horizontal filter strip
+              Container(
+                width: double.infinity,
+                color: const Color(0xFFF3F7F5),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: SizedBox(
+                  height: 38,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: _filters.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 10),
+                    itemBuilder: (BuildContext context, int i) {
+                      final MapEntry<String, String> f = _filters[i];
+                      final bool active = f.key == _selectedFilter;
+                      return GestureDetector(
+                        onTap: () => setState(() => _selectedFilter = f.key),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: active ? AppColors.primary : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: active
+                                  ? AppColors.primary
+                                  : const Color(0xFFE2E8F0),
+                            ),
+                          ),
+                          child: Text(
+                            f.value,
+                            style: TextStyle(
+                              color: active
+                                  ? Colors.white
+                                  : const Color(0xFF64748B),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ],
-            );
-          },
+              ),
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 14),
+                  itemBuilder: (BuildContext context, int i) {
+                    final Technician t = items[i];
+                    return Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF073123),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Column(
+                        children: <Widget>[
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              const San3aTechAvatar(size: 52),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Row(
+                                      children: <Widget>[
+                                        Expanded(
+                                          child: Text(
+                                            t.name,
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                        ),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 4,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                          child: Text(
+                                            t.profession,
+                                            style: const TextStyle(
+                                              color: AppColors.primary,
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Row(
+                                      children: <Widget>[
+                                        Text(
+                                          '${t.inspectionFee} EGP',
+                                          style: const TextStyle(
+                                            color: AppColors.primary,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        Text(
+                                          ' / hr ',
+                                          style: TextStyle(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.72),
+                                            fontSize: 12.5,
+                                          ),
+                                        ),
+                                        const Icon(
+                                          Icons.star_rounded,
+                                          color: AppColors.star,
+                                          size: 16,
+                                        ),
+                                        const SizedBox(width: 2),
+                                        Text(
+                                          '${t.rating.toStringAsFixed(1)} (${t.reviewCount} reviews)',
+                                          style: TextStyle(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.75),
+                                            fontSize: 12.5,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Divider(
+                            color: Colors.white.withValues(alpha: 0.12),
+                            height: 1,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: <Widget>[
+                              TextButton.icon(
+                                onPressed: () => Navigator.of(context).pushNamed(
+                                  AppRoutes.technicianDetails,
+                                  arguments: t,
+                                ),
+                                icon: const Icon(
+                                  Icons.visibility_rounded,
+                                  color: Colors.white70,
+                                  size: 18,
+                                ),
+                                label: const Text(
+                                  'View Profile',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              ElevatedButton(
+                                onPressed: () => Navigator.of(context).pushNamed(
+                                  AppRoutes.createRequest,
+                                  arguments: <String, Object?>{
+                                    'provider': t.name,
+                                  },
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.primary,
+                                  foregroundColor: Colors.white,
+                                  elevation: 0,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 10,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'Book Now',
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
-
-  int _countFor(List<Technician> technicians, String categoryId) =>
-      technicians.where((Technician t) => t.categoryId == categoryId).length;
 }
