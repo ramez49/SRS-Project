@@ -2,8 +2,14 @@
 abstract final class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
+  static const String roleSelection = '/role-selection';
+  static const String welcomeAuth = '/welcome-auth';
   static const String login = '/login';
   static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
+  static const String otpVerification = '/otp';
+  static const String chooseCraft = '/provider/choose-craft';
+  static const String providerHome = '/provider/home';
   static const String home = '/home';
 
   // Discovery & Search

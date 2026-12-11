@@ -1,28 +1,24 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
-import '../../core/constants/app_strings.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/feedback_helper.dart';
 import '../../core/utils/validators.dart';
-import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_cards.dart';
-import '../../core/widgets/app_text_field.dart';
-import '../../core/widgets/auth_footer_link.dart';
-import '../../core/widgets/responsive_body.dart';
+import '../../core/widgets/san3a_background.dart';
 import '../../data/models/app_user.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../state/account_controller.dart';
-import 'widgets/auth_header.dart';
-import 'widgets/role_selector.dart';
 
-/// Route: AppRoutes.register ('/register').
-/// Includes National ID + Live Camera Verification flow for Service Providers.
+/// Route: AppRoutes.register ('/register') — matches Frame 7.png (Customer) & Frame 15.png (Craftsman).
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key, this.repository});
+  const RegisterScreen({
+    super.key,
+    this.repository,
+    this.role = UserRole.customer,
+  });
 
   final AuthRepository? repository;
+  final UserRole role;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -31,92 +27,29 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _name = TextEditingController();
-  final TextEditingController _email = TextEditingController();
   final TextEditingController _phone = TextEditingController();
-  final TextEditingController _nationalId = TextEditingController();
+  final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirm = TextEditingController();
-
-  UserRole _role = UserRole.customer;
-  bool _idFrontCaptured = false;
-  bool _idBackCaptured = false;
-  bool _selfieCaptured = false;
-  bool _acceptedTerms = false;
-  bool _showTermsError = false;
-  bool _showVerificationError = false;
+  bool _obscure = true;
   bool _isLoading = false;
 
   AuthRepository get _repo => widget.repository ?? MockAuthRepository.instance;
-
-  bool get _allDocsCaptured =>
-      _idFrontCaptured && _idBackCaptured && _selfieCaptured;
+  bool get _isProvider => widget.role == UserRole.provider;
 
   @override
   void dispose() {
     _name.dispose();
-    _email.dispose();
     _phone.dispose();
-    _nationalId.dispose();
+    _email.dispose();
     _password.dispose();
     _confirm.dispose();
     super.dispose();
   }
 
-  Future<void> _captureDocument({
-    required String title,
-    required String hint,
-    required VoidCallback onCaptured,
-  }) async {
-    final bool? captured = await showDialog<bool>(
-      context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        title: Text('Live Camera — $title'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              Icons.camera_alt_rounded,
-              size: AppSizes.avatarMd,
-              color: Theme.of(ctx).colorScheme.primary,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              '$hint\n\n(Simulated live camera capture — gallery uploads are disabled for security.)',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton.icon(
-            onPressed: () => Navigator.pop(ctx, true),
-            icon: const Icon(Icons.camera),
-            label: const Text('Capture'),
-          ),
-        ],
-      ),
-    );
-    if (captured == true && mounted) {
-      setState(() {
-        onCaptured();
-        if (_allDocsCaptured) _showVerificationError = false;
-      });
-      showMessage(context, '$title captured successfully');
-    }
-  }
-
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
-    final bool formOk = _formKey.currentState?.validate() ?? false;
-    final bool needsDocs = _role == UserRole.provider && !_allDocsCaptured;
-    setState(() {
-      _showTermsError = !_acceptedTerms;
-      _showVerificationError = needsDocs;
-    });
-    if (!formOk || !_acceptedTerms || needsDocs) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() => _isLoading = true);
     try {
@@ -126,19 +59,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
           email: _email.text,
           phone: _phone.text,
           password: _password.text,
-          role: _role,
-          nationalId:
-              _role == UserRole.provider ? _nationalId.text.trim() : null,
-          hasLiveVerification: _role == UserRole.provider && _allDocsCaptured,
+          role: widget.role,
         ),
       );
       if (!mounted) return;
       AccountController.instance.syncFromUser(user);
-      showMessage(context, AppStrings.registerSuccess);
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.home,
-        (Route<dynamic> route) => false,
-        arguments: user,
+      Navigator.of(context).pushNamed(
+        AppRoutes.otpVerification,
+        arguments: <String, Object?>{
+          'contact': _phone.text.trim().isEmpty
+              ? '+20 10 1234 5678'
+              : _phone.text.trim(),
+          'role': widget.role,
+          'isReset': false,
+        },
       );
     } on AuthException catch (e) {
       if (!mounted) return;
@@ -148,221 +82,190 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  void _goToLogin() {
-    final NavigatorState nav = Navigator.of(context);
-    if (nav.canPop()) {
-      nav.pop();
-    } else {
-      nav.pushReplacementNamed(AppRoutes.login);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-
     return Scaffold(
-      appBar: AppBar(leading: BackButton(onPressed: _goToLogin)),
-      body: ResponsiveBody(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              const AuthHeader(
-                title: AppStrings.registerTitle,
-                subtitle: AppStrings.registerSubtitle,
-                showLogo: false,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(AppStrings.iAmA, style: theme.textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.sm),
-              RoleSelector(
-                selected: _role,
-                onChanged: (UserRole role) => setState(() {
-                  _role = role;
-                  if (_role == UserRole.customer) {
-                    _showVerificationError = false;
-                  }
-                }),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              AppTextField(
-                label: AppStrings.fullName,
-                hint: AppStrings.fullNameHint,
-                controller: _name,
-                prefixIcon: Icons.person_outline_rounded,
-                keyboardType: TextInputType.name,
-                validator: Validators.fullName,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
-                label: AppStrings.email,
-                hint: AppStrings.emailHint,
-                controller: _email,
-                prefixIcon: Icons.mail_outline_rounded,
-                keyboardType: TextInputType.emailAddress,
-                validator: Validators.email,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
-                label: AppStrings.phone,
-                hint: AppStrings.phoneHint,
-                controller: _phone,
-                prefixIcon: Icons.phone_outlined,
-                keyboardType: TextInputType.phone,
-                validator: Validators.phone,
-              ),
-              AnimatedCrossFade(
-                duration: AppDurations.normal,
-                crossFadeState: _role == UserRole.provider
-                    ? CrossFadeState.showSecond
-                    : CrossFadeState.showFirst,
-                firstChild: const SizedBox.shrink(),
-                secondChild: Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.md),
-                  child: AppCard(
-                    borderColor: _showVerificationError
-                        ? theme.colorScheme.error
-                        : theme.colorScheme.primary.withValues(alpha: 0.4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Icon(
-                              Icons.verified_user_outlined,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Text(
-                                'Strict Identity Verification',
-                                style: theme.textTheme.titleMedium,
-                              ),
-                            ),
-                          ],
+      body: San3aBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  const San3aBackButton(),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Sign Up',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text.rich(
+                    TextSpan(
+                      style: TextStyle(color: Colors.white, fontSize: 15),
+                      children: <InlineSpan>[
+                        TextSpan(text: 'Create your '),
+                        TextSpan(
+                          text: 'SAN3A',
+                          style: TextStyle(fontWeight: FontWeight.w800),
                         ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          'Required for craftsmen: National ID + live camera selfie.',
-                          style: theme.textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        AppTextField(
-                          label: AppStrings.nationalId,
-                          hint: AppStrings.nationalIdHint,
-                          controller: _nationalId,
-                          prefixIcon: Icons.badge_outlined,
-                          keyboardType: TextInputType.number,
-                          maxLength: 14,
-                          validator: _role == UserRole.provider
-                              ? Validators.nationalId
-                              : null,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        _CaptureTile(
-                          title: 'National ID (Front)',
-                          done: _idFrontCaptured,
-                          icon: Icons.credit_card,
-                          onTap: () => _captureDocument(
-                            title: 'National ID Front',
-                            hint: 'Align the front of your National ID card.',
-                            onCaptured: () => _idFrontCaptured = true,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        _CaptureTile(
-                          title: 'National ID (Back)',
-                          done: _idBackCaptured,
-                          icon: Icons.credit_card_outlined,
-                          onTap: () => _captureDocument(
-                            title: 'National ID Back',
-                            hint: 'Align the back of your National ID card.',
-                            onCaptured: () => _idBackCaptured = true,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        _CaptureTile(
-                          title: 'Live Selfie Check',
-                          done: _selfieCaptured,
-                          icon: Icons.face_retouching_natural,
-                          onTap: () => _captureDocument(
-                            title: 'Live Selfie',
-                            hint:
-                                'Center your face in good lighting to match your ID.',
-                            onCaptured: () => _selfieCaptured = true,
-                          ),
-                        ),
-                        if (_showVerificationError) ...<Widget>[
-                          const SizedBox(height: AppSpacing.sm),
-                          Text(
-                            AppStrings.verificationRequired,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.error,
-                            ),
-                          ),
-                        ],
+                        TextSpan(text: ' account'),
                       ],
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
-                label: AppStrings.password,
-                hint: AppStrings.passwordHint,
-                controller: _password,
-                prefixIcon: Icons.lock_outline_rounded,
-                isPassword: true,
-                validator: Validators.password,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppTextField(
-                label: AppStrings.confirmPassword,
-                hint: AppStrings.confirmPasswordHint,
-                controller: _confirm,
-                prefixIcon: Icons.lock_outline_rounded,
-                isPassword: true,
-                textInputAction: TextInputAction.done,
-                validator: (String? v) =>
-                    Validators.confirmPassword(v, _password.text),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              CheckboxListTile(
-                value: _acceptedTerms,
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(
-                  AppStrings.agreeTerms,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                subtitle: _showTermsError
-                    ? Text(
-                        AppStrings.termsRequired,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.error,
+                  const SizedBox(height: 22),
+                  const _RegLabel('Full Name'),
+                  const SizedBox(height: 6),
+                  _RegInput(
+                    controller: _name,
+                    hint: 'Enter your full name',
+                    validator: Validators.fullName,
+                  ),
+                  const SizedBox(height: 14),
+                  const _RegLabel('Phone Number'),
+                  const SizedBox(height: 6),
+                  _RegInput(
+                    controller: _phone,
+                    hint: 'Enter your Phone Number',
+                    keyboardType: TextInputType.phone,
+                    validator: Validators.phone,
+                  ),
+                  const SizedBox(height: 14),
+                  const _RegLabel('Email'),
+                  const SizedBox(height: 6),
+                  _RegInput(
+                    controller: _email,
+                    hint: 'Enter your Email',
+                    keyboardType: TextInputType.emailAddress,
+                    validator: Validators.email,
+                  ),
+                  const SizedBox(height: 14),
+                  const _RegLabel('Password'),
+                  const SizedBox(height: 6),
+                  _RegInput(
+                    controller: _password,
+                    hint: 'Create a password',
+                    obscureText: _obscure,
+                    validator: Validators.password,
+                    suffix: IconButton(
+                      onPressed: () => setState(() => _obscure = !_obscure),
+                      icon: Icon(
+                        _obscure
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: const Color(0xFF1F2937),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const _RegLabel('Confirm Password'),
+                  const SizedBox(height: 6),
+                  _RegInput(
+                    controller: _confirm,
+                    hint: 'Confirm password',
+                    obscureText: _obscure,
+                    validator: (String? v) =>
+                        Validators.confirmPassword(v, _password.text),
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: _isProvider
+                        ? ElevatedButton(
+                            onPressed: _isLoading ? null : _submit,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primaryDark,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            child: _isLoading
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Text(
+                                    'Next >',
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                          )
+                        : OutlinedButton(
+                            onPressed: _isLoading ? null : _submit,
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(
+                                color: AppColors.primary,
+                                width: 2,
+                              ),
+                              shape: const StadiumBorder(),
+                            ),
+                            child: _isLoading
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: AppColors.primary,
+                                    ),
+                                  )
+                                : const Text(
+                                    'Create Account',
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                          ),
+                  ),
+                  const SizedBox(height: 18),
+                  Center(
+                    child: Column(
+                      children: <Widget>[
+                        Text(
+                          'Already have an account?',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.85),
+                            fontSize: 14,
+                          ),
                         ),
-                      )
-                    : null,
-                onChanged: (bool? value) => setState(() {
-                  _acceptedTerms = value ?? false;
-                  if (_acceptedTerms) _showTermsError = false;
-                }),
+                        const SizedBox(height: 4),
+                        GestureDetector(
+                          onTap: () => Navigator.of(context).pushReplacementNamed(
+                            AppRoutes.login,
+                            arguments: widget.role,
+                          ),
+                          child: const Text(
+                            'Login here',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
               ),
-              const SizedBox(height: AppSpacing.md),
-              PrimaryButton(
-                label: AppStrings.createAccount,
-                isLoading: _isLoading,
-                onPressed: _submit,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AuthFooterLink(
-                question: AppStrings.haveAccount,
-                actionLabel: AppStrings.login,
-                onTap: _goToLogin,
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -370,35 +273,68 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 }
 
-class _CaptureTile extends StatelessWidget {
-  const _CaptureTile({
-    required this.title,
-    required this.done,
-    required this.icon,
-    required this.onTap,
-  });
+class _RegLabel extends StatelessWidget {
+  const _RegLabel(this.text);
 
-  final String title;
-  final bool done;
-  final IconData icon;
-  final VoidCallback onTap;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colors = Theme.of(context).colorScheme;
-    return ListTile(
-      dense: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: AppRadius.mdAll,
-        side: BorderSide(color: done ? AppColors.success : colors.outline),
+    return Text(
+      text,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 13.5,
+        fontWeight: FontWeight.w700,
       ),
-      leading: Icon(icon, color: done ? AppColors.success : colors.primary),
-      title: Text(title),
-      trailing: Icon(
-        done ? Icons.check_circle : Icons.camera_alt_outlined,
-        color: done ? AppColors.success : colors.onSurfaceVariant,
+    );
+  }
+}
+
+class _RegInput extends StatelessWidget {
+  const _RegInput({
+    required this.controller,
+    required this.hint,
+    this.obscureText = false,
+    this.keyboardType,
+    this.validator,
+    this.suffix,
+  });
+
+  final TextEditingController controller;
+  final String hint;
+  final bool obscureText;
+  final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
+  final Widget? suffix;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
+      keyboardType: keyboardType,
+      validator: validator,
+      style: const TextStyle(
+        color: Color(0xFF0F2A23),
+        fontSize: 15,
       ),
-      onTap: onTap,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 14),
+        filled: true,
+        fillColor: Colors.white,
+        suffixIcon: suffix,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        errorStyle: const TextStyle(color: Color(0xFFFCA5A5)),
+      ),
     );
   }
 }

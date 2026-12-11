@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/models/app_user.dart';
 import '../../data/models/booking.dart';
 import '../../data/models/category_selection.dart';
 import '../../data/models/chat_models.dart';
@@ -12,8 +13,12 @@ import '../../features/account/edit_profile_screen.dart';
 import '../../features/account/profile_screen.dart';
 import '../../features/account/saved_providers_screen.dart';
 import '../../features/account/settings_screen.dart';
+import '../../features/auth/forgot_password_screen.dart';
 import '../../features/auth/login_screen.dart';
+import '../../features/auth/otp_verification_screen.dart';
 import '../../features/auth/register_screen.dart';
+import '../../features/auth/role_selection_screen.dart';
+import '../../features/auth/welcome_auth_screen.dart';
 import '../../features/bookings/create_request_screen.dart';
 import '../../features/categories/categories_screen.dart';
 import '../../features/chat/chat_room_screen.dart';
@@ -49,10 +54,51 @@ abstract final class AppRouter {
         return _fade(const SplashScreen(), settings);
       case AppRoutes.onboarding:
         return _fade(const OnboardingScreen(), settings);
+      case AppRoutes.roleSelection:
+        return _slide(const RoleSelectionScreen(), settings);
+      case AppRoutes.welcomeAuth:
+        return _slide(
+          WelcomeAuthScreen(
+            role: args is UserRole ? args : UserRole.customer,
+          ),
+          settings,
+        );
       case AppRoutes.login:
-        return _fade(const LoginScreen(), settings);
+        return _fade(
+          LoginScreen(
+            role: args is UserRole ? args : UserRole.customer,
+          ),
+          settings,
+        );
       case AppRoutes.register:
-        return _slide(const RegisterScreen(), settings);
+        return _slide(
+          RegisterScreen(
+            role: args is UserRole ? args : UserRole.customer,
+          ),
+          settings,
+        );
+      case AppRoutes.forgotPassword:
+        return _slide(const ForgotPasswordScreen(), settings);
+      case AppRoutes.otpVerification:
+        String contact = '+20 10 1234 5678';
+        UserRole role = UserRole.customer;
+        bool isReset = false;
+        if (args is Map<String, Object?>) {
+          if (args['contact'] is String) contact = args['contact']! as String;
+          if (args['role'] is UserRole) role = args['role']! as UserRole;
+          if (args['isReset'] is bool) isReset = args['isReset']! as bool;
+        }
+        return _slide(
+          OtpVerificationScreen(
+            contact: contact,
+            role: role,
+            isReset: isReset,
+          ),
+          settings,
+        );
+      case AppRoutes.chooseCraft:
+      case AppRoutes.providerHome:
+        return _fade(MainShell(homeRepository: homeRepo), settings);
       case AppRoutes.home:
         return _fade(MainShell(homeRepository: homeRepo), settings);
       case AppRoutes.search:

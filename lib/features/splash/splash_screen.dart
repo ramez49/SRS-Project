@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
-import '../../core/constants/app_strings.dart';
 import '../../core/routes/app_routes.dart';
-import '../../core/widgets/app_logo.dart';
+import '../../core/widgets/san3a_background.dart';
 
-/// Route: AppRoutes.splash ('/') — shows SAN3A branding then opens Onboarding.
+/// Route: AppRoutes.splash ('/') — matches Frame 28 -> Frame 1.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -15,13 +13,26 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   Timer? _timer;
+  late final AnimationController _anim;
+  late final Animation<double> _fade;
+  late final Animation<double> _scale;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 2), () {
+    _anim = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..forward();
+    _fade = CurvedAnimation(parent: _anim, curve: Curves.easeOut);
+    _scale = Tween<double>(begin: 0.72, end: 1.0).animate(
+      CurvedAnimation(parent: _anim, curve: Curves.easeOutBack),
+    );
+
+    _timer = Timer(const Duration(milliseconds: 2200), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
     });
@@ -30,29 +41,22 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _anim.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme text = Theme.of(context).textTheme;
-
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            const AppLogo(size: AppSizes.logoLg),
-            const SizedBox(height: AppSpacing.lg),
-            Text(AppStrings.appName, style: text.displaySmall),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              AppStrings.appTagline,
-              style: text.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+      body: San3aBackground(
+        child: Center(
+          child: FadeTransition(
+            opacity: _fade,
+            child: ScaleTransition(
+              scale: _scale,
+              child: const San3aLogoCircle(size: 240),
             ),
-          ],
+          ),
         ),
       ),
     );
