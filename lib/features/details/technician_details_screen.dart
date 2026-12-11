@@ -1,46 +1,25 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_constants.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/utils/feedback_helper.dart';
-import '../../core/widgets/app_cards.dart';
-import '../../data/models/account_models.dart';
+import '../../core/theme/category_visual_theme.dart';
+import '../../core/widgets/san3a_background.dart';
+import '../../core/widgets/san3a_tech_avatar.dart';
 import '../../data/models/chat_models.dart';
-import '../../data/models/service_item.dart';
 import '../../data/models/technician.dart';
-import '../../state/account_controller.dart';
-import '../../state/bookings_controller.dart';
 import '../../state/chat_controller.dart';
-import '../home/widgets/technician_avatar.dart';
-import 'widgets/detail_widgets.dart';
 
+/// Route: AppRoutes.technicianDetails ('/technician')
+/// Matches Frame 9.png (default dark-emerald) and HIRAFY *.png (category-themed).
 class TechnicianDetailsScreen extends StatelessWidget {
-  const TechnicianDetailsScreen({super.key, required this.technician});
+  const TechnicianDetailsScreen({
+    super.key,
+    required this.technician,
+    this.categoryThemeId,
+  });
 
   final Technician technician;
-
-  void _toggleFavorite(BuildContext context) {
-    final AccountController account = AccountController.instance;
-    final bool wasSaved = account.isSaved(technician.id);
-    account.toggleSaved(
-      SavedProvider(
-        id: technician.id,
-        name: technician.name,
-        specialty: technician.profession,
-        area: technician.area,
-        rating: technician.rating,
-        completedJobs: technician.completedJobs,
-        isAvailable: technician.isAvailable,
-      ),
-    );
-    showMessage(
-      context,
-      wasSaved
-          ? '${technician.name} removed from saved'
-          : '${technician.name} saved to favorites',
-    );
-  }
+  final String? categoryThemeId;
 
   void _openChat(BuildContext context) {
     final ChatThread thread = ChatController.instance.openOrCreateThread(
@@ -48,189 +27,363 @@ class TechnicianDetailsScreen extends StatelessWidget {
       technicianName: technician.name,
       profession: technician.profession,
     );
-    Navigator.pushNamed(context, AppRoutes.chatRoom, arguments: thread);
+    Navigator.of(context).pushNamed(AppRoutes.chatRoom, arguments: thread);
   }
 
-  /// The catalog service that matches this technician's trade.
-  HomeService get _service {
-    return BookingsController.instance.services.firstWhere(
-      (HomeService s) => s.categoryId == technician.categoryId,
-      orElse: () => BookingsController.instance.services.first,
-    );
-  }
-
-  void _requestInspection(BuildContext context) {
-    Navigator.pushNamed(
-      context,
-      AppRoutes.createRequest,
+  void _openCall(BuildContext context) {
+    Navigator.of(context).pushNamed(
+      AppRoutes.voiceCall,
       arguments: <String, Object?>{
-        'service': _service,
-        'provider': technician.name,
+        'name': technician.name,
+        'isProvider': false,
       },
     );
   }
 
-  void _openServiceDetails(BuildContext context) {
-    Navigator.pushNamed(
-      context,
-      AppRoutes.serviceDetails,
-      arguments: _service,
+  void _book(BuildContext context) {
+    Navigator.of(context).pushNamed(
+      AppRoutes.createRequest,
+      arguments: <String, Object?>{
+        'provider': technician.name,
+        'serviceName': technician.profession,
+        'fee': technician.inspectionFee,
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final AccountController account = AccountController.instance;
+    final CategoryVisualTheme? theme = categoryThemeId != null
+        ? CategoryVisualTheme.fromCategoryId(categoryThemeId!)
+        : null;
+    final bool isThemed = theme != null;
+    final Color headingColor =
+        isThemed ? const Color(0xFF0F2A23) : Colors.white;
+    final Color bodyTextColor =
+        isThemed ? const Color(0xFF475569) : Colors.white.withValues(alpha: 0.85);
+    final String firstName = technician.name.trim().split(' ').first;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(technician.profession),
-        actions: <Widget>[
-          ListenableBuilder(
-            listenable: account,
-            builder: (BuildContext context, _) {
-              final bool saved = account.isSaved(technician.id);
-              return IconButton(
-                tooltip: saved ? 'Remove favorite' : 'Save technician',
-                onPressed: () => _toggleFavorite(context),
-                icon: Icon(
-                  saved ? Icons.favorite : Icons.favorite_border,
-                  color: saved ? AppColors.error : null,
-                ),
-              );
-            },
+    final Widget content = Column(
+      children: <Widget>[
+        if (isThemed)
+          CategoryThemedHeader(theme: theme, title: 'Profile')
+        else
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 16, 4),
+              child: Row(
+                children: <Widget>[
+                  const San3aBackButton(),
+                  const Expanded(
+                    child: Text(
+                      'Profile',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 40),
+                ],
+              ),
+            ),
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              children: <Widget>[
-                Center(
-                  child: TechnicianAvatar(
-                    technician: technician,
-                    size: AppSizes.avatarLg,
-                  ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+            children: <Widget>[
+              // Top White Profile Card
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 22,
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Flexible(
-                      child: Text(
-                        technician.name,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineSmall,
-                      ),
-                    ),
-                    if (technician.isVerified) ...<Widget>[
-                      const SizedBox(width: AppSpacing.xs),
-                      const Icon(
-                        Icons.verified,
-                        color: AppColors.info,
-                        size: AppSizes.iconMd,
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  '${technician.profession} • ${technician.area}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                DetailSection(
-                  title: 'Overview',
-                  children: <Widget>[
-                    Text(technician.bio),
-                    const SizedBox(height: AppSpacing.md),
-                    DetailLine(
-                      label: 'Rating',
-                      value:
-                          '★ ${technician.rating} (${technician.reviewCount} reviews)',
-                      icon: Icons.star_outline,
-                    ),
-                    DetailLine(
-                      label: 'Completed jobs',
-                      value: '${technician.completedJobs}',
-                      icon: Icons.task_alt,
-                    ),
-                    DetailLine(
-                      label: 'Distance',
-                      value: '${technician.distanceKm} km away',
-                      icon: Icons.location_on_outlined,
-                    ),
-                    DetailLine(
-                      label: 'Inspection fee',
-                      value: '${technician.inspectionFee} EGP',
-                      icon: Icons.payments_outlined,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),
-                AppCard(
-                  onTap: () => _openServiceDetails(context),
-                  child: Row(
+                child: Column(
+                  children: <Widget>[
+                    const San3aTechAvatar(size: 84),
+                    const SizedBox(height: 14),
+                    Text(
+                      technician.name,
+                      style: const TextStyle(
+                        color: Color(0xFF0F2A23),
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${technician.profession} • 10 Yrs Exp',
+                      style: const TextStyle(
+                        color: Color(0xFF64748B),
+                        fontSize: 13.5,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        const Icon(
+                          Icons.star_rounded,
+                          color: AppColors.star,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${technician.rating.toStringAsFixed(1)} (${technician.reviewCount} Reviews)',
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              // Chat & Call Buttons
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () => _openChat(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE6F2FF),
+                          foregroundColor: const Color(0xFF0284C7),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          'Chat',
+                          style: TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: () => _openCall(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFDCFCE7),
+                          foregroundColor: AppColors.primaryDark,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          'Call',
+                          style: TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 22),
+              Text(
+                'About',
+                style: TextStyle(
+                  color: headingColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                technician.bio,
+                style: TextStyle(
+                  color: bodyTextColor,
+                  fontSize: 14,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 22),
+              Text(
+                'Portfolio',
+                style: TextStyle(
+                  color: headingColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: List<Widget>.generate(3, (int i) {
+                  return Expanded(
+                    child: Container(
+                      height: 92,
+                      margin: EdgeInsets.only(right: i < 2 ? 12 : 0),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 22),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    'Reviews',
+                    style: TextStyle(
+                      color: headingColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (!isThemed)
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pushNamed(
+                        AppRoutes.reviews,
+                        arguments: technician,
+                      ),
+                      child: const Text(
+                        'View All',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              GestureDetector(
+                onTap: () => Navigator.of(context).pushNamed(
+                  AppRoutes.reviews,
+                  arguments: technician,
+                ),
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: const Row(
                     children: <Widget>[
-                      Icon(_service.icon, color: theme.colorScheme.primary),
-                      const SizedBox(width: AppSpacing.md),
+                      San3aTechAvatar(size: 42),
+                      SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Text(
-                              _service.name,
-                              style: theme.textTheme.titleMedium,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: <Widget>[
+                                Text(
+                                  'Karim Saeed',
+                                  style: TextStyle(
+                                    color: Color(0xFF0F2A23),
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                Row(
+                                  children: <Widget>[
+                                    Icon(
+                                      Icons.star_rounded,
+                                      color: AppColors.star,
+                                      size: 16,
+                                    ),
+                                    SizedBox(width: 2),
+                                    Text(
+                                      '5.0',
+                                      style: TextStyle(
+                                        color: AppColors.primary,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
+                            SizedBox(height: 4),
                             Text(
-                              'Estimated ${_service.estimate}',
-                              style: theme.textTheme.bodySmall,
+                              'Excellent work and very punctual.',
+                              style: TextStyle(
+                                color: Color(0xFF64748B),
+                                fontSize: 13,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right),
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => _openChat(context),
-                        icon: const Icon(Icons.chat_bubble_outline),
-                        label: const Text('Message'),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      flex: 2,
-                      child: FilledButton(
-                        onPressed: technician.isAvailable
-                            ? () => _requestInspection(context)
-                            : null,
-                        child: Text(
-                          technician.isAvailable
-                              ? 'Request inspection'
-                              : 'Currently busy',
-                        ),
-                      ),
-                    ),
-                  ],
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            MediaQuery.paddingOf(context).bottom + 14,
+          ),
+          child: SizedBox(
+            width: double.infinity,
+            height: 54,
+            child: ElevatedButton(
+              onPressed: () => _book(context),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
                 ),
-              ],
+              ),
+              child: Text(
+                isThemed ? 'Book $firstName' : 'Book Now',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ),
-      ),
+      ],
+    );
+
+    return Scaffold(
+      backgroundColor: isThemed ? theme.bodyColor : AppColors.forest,
+      body: isThemed ? content : San3aBackground(child: content),
     );
   }
 }

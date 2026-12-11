@@ -19,12 +19,15 @@ import '../../features/auth/otp_verification_screen.dart';
 import '../../features/auth/register_screen.dart';
 import '../../features/auth/role_selection_screen.dart';
 import '../../features/auth/welcome_auth_screen.dart';
+import '../../features/bookings/booking_confirmed_screen.dart';
 import '../../features/bookings/create_request_screen.dart';
+import '../../features/bookings/set_budget_screen.dart';
 import '../../features/categories/categories_screen.dart';
 import '../../features/categories/category_technicians_screen.dart';
 import '../../features/chat/chat_room_screen.dart';
 import '../../features/details/booking_details_screen.dart';
 import '../../features/details/inspection_report_screen.dart';
+import '../../features/details/reviews_screen.dart';
 import '../../features/details/service_details_screen.dart';
 import '../../features/details/technician_details_screen.dart';
 import '../../features/location/my_location_screen.dart';
@@ -103,7 +106,13 @@ abstract final class AppRouter {
       case AppRoutes.providerHome:
         return _fade(MainShell(homeRepository: homeRepo), settings);
       case AppRoutes.home:
-        return _fade(MainShell(homeRepository: homeRepo), settings);
+        return _fade(
+          MainShell(
+            homeRepository: homeRepo,
+            initialIndex: args is int ? args : 0,
+          ),
+          settings,
+        );
       case AppRoutes.search:
         return _slide(SearchScreen(repository: homeRepo), settings);
       case AppRoutes.notifications:
@@ -145,11 +154,19 @@ abstract final class AppRouter {
         }
         if (args is Map<String, Object?> && args['technician'] is Technician) {
           return _slide(
-            TechnicianDetailsScreen(technician: args['technician']! as Technician),
+            TechnicianDetailsScreen(
+              technician: args['technician']! as Technician,
+              categoryThemeId: args['categoryTheme'] as String?,
+            ),
             settings,
           );
         }
         return _unavailable(settings, 'Technician');
+      case AppRoutes.reviews:
+        return _slide(
+          ReviewsScreen(technician: args is Technician ? args : null),
+          settings,
+        );
       case AppRoutes.serviceDetails:
         if (args is HomeService) {
           return _slide(ServiceDetailsScreen(service: args), settings);
@@ -158,21 +175,47 @@ abstract final class AppRouter {
       case AppRoutes.createRequest:
         HomeService? initialService;
         String? initialProvider;
+        int initialFee = 250;
         if (args is HomeService) {
           initialService = args;
         } else if (args is Map<String, Object?>) {
           final Object? s = args['service'];
           final Object? p = args['provider'];
+          final Object? f = args['fee'];
           if (s is HomeService) initialService = s;
           if (p is String) initialProvider = p;
+          if (f is int) initialFee = f;
         }
         return _slide(
           CreateRequestScreen(
             initialService: initialService,
             initialProvider: initialProvider,
+            initialFee: initialFee,
           ),
           settings,
         );
+      case AppRoutes.setBudget:
+        String serviceName = 'Electrical Repair';
+        int budget = 250;
+        if (args is Map<String, Object?>) {
+          if (args['serviceName'] is String) {
+            serviceName = args['serviceName']! as String;
+          }
+          if (args['budget'] is int) budget = args['budget']! as int;
+        }
+        return _slide(
+          SetBudgetScreen(serviceName: serviceName, initialBudget: budget),
+          settings,
+        );
+      case AppRoutes.bookingConfirmed:
+        return _slide(
+          BookingConfirmedScreen(
+            providerName: args is String ? args : 'Mahmoud',
+          ),
+          settings,
+        );
+      case AppRoutes.voiceCall:
+        return _unavailable(settings, 'Voice Call');
       case AppRoutes.bookingDetails:
         if (args is Booking) {
           return _slide(BookingDetailsScreen(booking: args), settings);

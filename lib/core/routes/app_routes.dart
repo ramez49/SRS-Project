@@ -22,13 +22,17 @@ abstract final class AppRoutes {
 
   // Details, AI Diagnosis & Inspection Flow
   static const String technicianDetails = '/technician';
+  static const String reviews = '/reviews';
   static const String serviceDetails = '/service/details';
   static const String createRequest = '/request/create';
+  static const String setBudget = '/booking/budget';
+  static const String bookingConfirmed = '/booking/confirmed';
   static const String bookingDetails = '/booking/details';
   static const String inspectionReport = '/booking/inspection';
 
-  // Chat
+  // Chat & Call
   static const String chatRoom = '/chat/room';
+  static const String voiceCall = '/chat/call';
 
   // Account & Settings
   static const String profile = '/profile';
